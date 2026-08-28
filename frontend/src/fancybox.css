@@ -1,0 +1,118 @@
+.fancybox__container {
+  --fancybox-bg: rgba(0, 0, 0, 0.9);
+  --fancybox-thumbs-width: 64px;
+  --fancybox-thumbs-ratio: 1;
+  --fancybox-thumbs-border-radius: 4px;
+}
+
+.fancybox__toolbar {
+  padding: 8px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent);
+  backdrop-filter: blur(4px);
+}
+
+.fancybox__caption {
+  margin: 0 1rem 1rem;
+  padding: 1rem;
+  border-radius: 8px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+  color: white;
+  font-size: 1rem;
+  text-align: center;
+  backdrop-filter: blur(4px);
+}
+
+.fancybox__nav {
+  --carousel-button-svg-width: 24px;
+  --carousel-button-svg-height: 24px;
+}
+
+.fancybox__thumbs {
+  padding: 8px;
+  border-radius: 8px;
+  background: transparent;
+  backdrop-filter: blur(4px);
+}
+
+.fancybox__thumb {
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.fancybox__thumb.is-loading {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.fancybox__thumb:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: scale(1.05);
+}
+
+.fancybox__thumb.is-active {
+  border-color: #fff;
+}
+
+.fancybox__button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  transition: all 0.2s ease;
+}
+
+.fancybox__button:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(0, 0, 0, 0.7);
+  transform: scale(1.1);
+}
+
+.fancybox__button svg {
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+}
+
+.fancybox__infobar {
+  padding: 0 8px;
+  color: white;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 767px) {
+  .fancybox__toolbar {
+    padding: 4px;
+  }
+
+  .fancybox__button {
+    width: 36px;
+    height: 36px;
+  }
+
+  .fancybox__caption {
+    margin: 0 0.5rem 0.5rem;
+    padding: 0.5rem;
+    font-size: 0.9rem;
+  }
+
+  .fancybox__thumbs {
+    --fancybox-thumbs-width: 48px;
+  }
+}
+
+@media (max-width: 479px) {
+  .fancybox__button {
+    width: 32px;
+    height: 32px;
+  }
+
+  .fancybox__caption {
+    padding: 0.4rem;
+    font-size: 0.8rem;
+  }
+
+  .fancybox__thumbs {
+    --fancybox-thumbs-width: 40px;
+  }
+}

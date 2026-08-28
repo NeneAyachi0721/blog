@@ -1,0 +1,3312 @@
+/* Final visual-parity cascade. Keep this import after the legacy and font layers. */
+
+:root {
+  --float-panel-bg: #fff;
+  --navbar-panel-bg: rgb(255 255 255 / 85%);
+  --navbar-panel-blur: blur(20px);
+  --navbar-panel-shadow: 0 4px 16px rgb(0 0 0 / 8%);
+  --line-color: rgb(0 0 0 / 10%);
+  --content-main: rgb(0 0 0 / 90%);
+  --content-meta: rgb(0 0 0 / 70%);
+  --btn-card-bg-hover: oklch(0.98 0.005 var(--hue));
+  --btn-card-bg-active: oklch(0.9 0.03 var(--hue));
+  --btn-regular-bg-active: oklch(0.85 0.08 var(--hue));
+  --btn-plain-bg-active: oklch(0.98 0.01 var(--hue));
+}
+
+:root.dark {
+  --float-panel-bg: oklch(0.19 0.015 var(--hue));
+  --navbar-panel-bg: rgb(24 25 38 / 85%);
+  --navbar-panel-shadow: 0 4px 16px rgb(0 0 0 / 18%);
+  --line-color: rgb(255 255 255 / 10%);
+  --content-main: rgb(255 255 255 / 90%);
+  --content-meta: rgb(255 255 255 / 60%);
+  --btn-card-bg-hover: oklch(0.3 0.03 var(--hue));
+  --btn-card-bg-active: oklch(0.35 0.035 var(--hue));
+  --btn-regular-bg-active: oklch(0.43 0.045 var(--hue));
+  --btn-plain-bg-active: oklch(0.27 0.025 var(--hue));
+}
+
+/* Share poster modal ----------------------------------------------------- */
+.share-poster-modal {
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgb(0 0 0 / 60%);
+  backdrop-filter: blur(4px);
+  transition: opacity 150ms ease;
+}
+
+.share-modal-card {
+  display: flex;
+  width: 100%;
+  max-width: 24rem;
+  max-height: 90vh;
+  overflow-y: auto;
+  flex-direction: column;
+  border-radius: 1rem;
+  outline: none;
+  background: var(--float-panel-bg);
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 25%);
+  transition: transform 150ms ease;
+}
+
+.share-poster-preview {
+  display: flex;
+  min-height: 12.5rem;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: var(--card-bg);
+}
+
+.share-poster-preview > img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
+}
+
+.share-poster-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--content-meta);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.share-poster-loading > span {
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid oklch(0.35 0.02 var(--hue));
+  border-top-color: var(--primary);
+  border-radius: 999px;
+  animation: parity-spin 1s linear infinite;
+}
+
+.share-poster-loading > p {
+  margin: 0;
+}
+
+.share-modal-card > footer {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding: 1rem;
+  border-top: 1px solid var(--line-color);
+}
+
+.share-modal-card > footer > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 0;
+  border: 0;
+  border-radius: 0.75rem;
+  background: var(--btn-card-bg-hover);
+  color: var(--btn-content);
+  font-weight: 500;
+  cursor: default;
+  transition: background-color 150ms ease, opacity 150ms ease, transform 150ms ease;
+}
+
+.share-modal-card > footer > button:hover {
+  background: var(--btn-card-bg-active);
+}
+
+.share-modal-card > footer > button:active {
+  transform: scale(0.98);
+}
+
+.share-modal-card > footer > button.primary {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
+}
+
+.share-modal-card > footer > button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.lightbox-fade-enter-active,
+.lightbox-fade-leave-active {
+  transition: none;
+}
+
+.lightbox-fade-enter-active .share-modal-card,
+.lightbox-fade-leave-active .share-modal-card {
+  transition: none;
+}
+
+.lightbox-fade-enter-from,
+.lightbox-fade-leave-to {
+  opacity: 1;
+}
+
+.lightbox-fade-enter-from .share-modal-card,
+.lightbox-fade-leave-to .share-modal-card {
+  transform: none;
+}
+
+/* Music FAB and player states ------------------------------------------ */
+.floating-controls .music-fab {
+  position: relative;
+  display: inline-flex;
+  width: var(--fab-button-size, 3rem);
+  height: var(--fab-button-size, 3rem);
+  min-width: 0;
+  min-height: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+  border: 1px solid rgb(148 163 184 / 45%);
+  border-radius: 1rem;
+  background: var(--card-bg);
+  color: var(--primary);
+  box-shadow: none;
+  backdrop-filter: none;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 300ms ease, background 300ms ease;
+}
+
+.floating-controls .music-fab:hover {
+  box-shadow: var(--shadow-button, none);
+  transform: none;
+}
+
+.floating-controls .music-fab:active {
+  transform: scale(0.94);
+}
+
+.floating-controls .music-fab.active {
+  background: var(--btn-card-bg-active);
+}
+
+.floating-controls .music-fab > .app-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.dark .floating-controls .music-fab {
+  border-color: rgb(255 255 255 / 15%);
+}
+
+.dark .floating-controls .music-fab:hover {
+  box-shadow: var(--shadow-button-dark, none);
+}
+
+.music-fab-dot {
+  position: absolute;
+  right: 0.38rem;
+  bottom: 0.38rem;
+  z-index: 2;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--primary);
+  box-shadow: 0 0 0 2px var(--card-bg);
+}
+
+.music-fab.playing::after {
+  position: absolute;
+  inset: 0;
+  border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+  border-radius: inherit;
+  animation: music-fab-pulse 1.8s ease-out infinite;
+  content: "";
+  pointer-events: none;
+}
+
+.music-fab-spinner {
+  width: 1.2rem;
+  height: 1.2rem;
+  border: 2px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-top-color: currentColor;
+  border-radius: 999px;
+  animation: parity-spin 0.8s linear infinite;
+}
+
+.music-loading {
+  display: none;
+}
+
+.player-cover-wrap:has(.music-loading) > .player-cover {
+  animation: parity-loading-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.music-error {
+  position: fixed;
+  z-index: 60;
+  right: 1rem;
+  bottom: 5rem;
+  display: flex;
+  width: auto;
+  max-width: min(24rem, calc(100vw - 2rem));
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: #ef4444;
+  color: #fff;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
+  animation: music-error-in 300ms ease-out;
+}
+
+.music-player.expanded.fab-music-panel {
+  border-color: color-mix(in srgb, var(--line-color) 65%, transparent);
+}
+
+.fab-music-panel .player-controls > button:first-child,
+.fab-music-panel .player-controls > button:last-child {
+  border-radius: 0;
+}
+
+.fab-music-panel .player-controls > button:nth-child(2),
+.fab-music-panel .player-controls > button:nth-child(4) {
+  border-radius: 0.5rem;
+}
+
+.fab-music-panel .player-controls > .play-control {
+  background: oklch(0.95 0.025 var(--hue));
+}
+
+.dark .fab-music-panel .player-controls > .play-control {
+  background: oklch(0.33 0.035 var(--hue));
+}
+
+.music-error > span {
+  min-width: 0;
+  flex: 1;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.music-error > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: rgb(255 255 255 / 80%);
+  cursor: pointer;
+}
+
+.music-error > button:hover {
+  color: #fff;
+}
+
+.playlist-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 300ms cubic-bezier(0.4, 0, 0.2, 1), opacity 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.playlist-drawer.open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.playlist-drawer > .accordion-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.playlist-shell {
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid color-mix(in srgb, var(--content-meta) 12%, transparent 88%);
+}
+
+.playlist-content {
+  display: flex;
+  max-height: 12rem;
+  overflow-y: auto;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-right: 0.25rem;
+  padding-bottom: 0.25rem;
+  scrollbar-width: none;
+}
+
+.playlist-content::-webkit-scrollbar {
+  display: none;
+}
+
+.track-list-item {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.track-list-item:hover {
+  background: color-mix(in srgb, var(--btn-plain-bg-hover) 75%, transparent 25%);
+}
+
+.track-list-item.is-current {
+  background: color-mix(in srgb, var(--btn-plain-bg, transparent) 80%, transparent 20%);
+}
+
+.track-cover-shell {
+  position: relative;
+  width: 2rem;
+  height: 2rem;
+  overflow: hidden;
+  flex: none;
+  border-radius: 0.5rem;
+  background: var(--btn-regular-bg);
+}
+
+.track-cover-shell > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.track-list-copy {
+  display: block;
+  min-width: 0;
+  flex: 1;
+}
+
+.track-list-copy > strong,
+.track-list-copy > small {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.track-list-copy > strong {
+  color: var(--content-main);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.5;
+  transition: color 180ms ease;
+}
+
+.track-list-copy > small {
+  color: var(--content-meta);
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.track-list-item:hover .track-list-copy > strong,
+.track-list-item.is-current .track-list-copy > strong,
+.track-list-item.is-current .track-list-copy > small,
+.track-now-playing {
+  color: var(--primary);
+}
+
+@keyframes parity-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes parity-loading-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes music-fab-pulse {
+  0% { opacity: 0; transform: scale(0.92); }
+  30% { opacity: 0.75; }
+  100% { opacity: 0; transform: scale(1.12); }
+}
+
+@keyframes music-error-in {
+  from { opacity: 0; transform: translateY(100%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+  .floating-controls .music-fab { border-radius: 0.75rem; }
+  .floating-controls .music-fab > .app-icon { width: 1.4rem; height: 1.4rem; }
+}
+
+@media (max-width: 480px) {
+  .floating-controls .music-fab { border-radius: 0.5rem; }
+}
+
+/* Navbar modes ---------------------------------------------------------- */
+.site-header .header-shell {
+  padding-inline: 1rem;
+  border: 0;
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 5%);
+  backdrop-filter: none;
+}
+
+.site-header :is(.brand, .nav-link, .icon-button, .desktop-search-control, .dropdown-link) {
+  border-radius: 0.5rem;
+}
+
+.site-header :is(.brand, .nav-link, .icon-button) {
+  position: relative;
+  z-index: 0;
+  background: transparent;
+  cursor: default;
+}
+
+/* Keep the desktop search anchored to the right edge of its fixed-width slot
+ * throughout the collapse transition. Switching it to relative positioning
+ * while its width is still animating makes the transparent input grow across
+ * the palette/theme buttons and repeatedly retrigger mouseenter/mouseleave. */
+.site-header .desktop-search-control:not(.expanded) {
+  position: absolute;
+  z-index: 3;
+  background: transparent;
+  cursor: default;
+}
+
+.site-header a.brand,
+.site-header a.nav-link {
+  cursor: pointer !important;
+}
+
+.app-shell .site-header :is(.brand, .nav-link, .header-button, .icon-button) {
+  text-shadow: none !important;
+}
+
+.site-header .brand,
+.site-header .brand > img {
+  transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.site-header :is(.brand, .nav-link, .icon-button, .desktop-search-control:not(.expanded))::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: transparent;
+  content: "";
+  pointer-events: none;
+  transform: scale(0.85);
+  transition: background-color 75ms ease-out, transform 75ms ease-out;
+}
+
+.site-header :is(.brand, .nav-link, .icon-button, .desktop-search-control:not(.expanded)):hover::before {
+  background: var(--btn-plain-bg-hover);
+  transform: scale(1);
+}
+
+.site-header :is(.brand, .nav-link, .icon-button, .desktop-search-control:not(.expanded)):active::before {
+  background: var(--btn-plain-bg-active);
+  transform: scale(0.85);
+}
+
+.site-header button {
+  padding: 0;
+  cursor: default;
+}
+
+/* Dropdown triggers are buttons, so the reset above must not erase the
+ * source navbar's `lg:px-5` utility. Direct links already retain the same
+ * horizontal padding through `.nav-link`; without this guard the four
+ * dropdown groups become 2.5rem too narrow and shift the whole menu. */
+@media (min-width: 1280px) {
+  .site-header .nav-trigger {
+    padding-inline: 1.25rem;
+  }
+
+  .site-header .desktop-nav {
+    transition: opacity 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+.app-shell .site-header .brand:not(:hover):not(:active),
+.app-shell .site-header .nav-link:not(:hover):not(:active),
+.app-shell .site-header .header-actions .icon-button:not(.active):not(:hover):not(:active),
+.app-shell .site-header .desktop-search-control:not(.expanded):not(:hover):not(:active) {
+  background: transparent;
+  color: rgb(0 0 0 / 75%);
+}
+
+.dark .app-shell .site-header .brand:not(:hover):not(:active),
+.dark .app-shell .site-header .nav-link:not(:hover):not(:active),
+.dark .app-shell .site-header .header-actions .icon-button:not(.active):not(:hover):not(:active),
+.dark .app-shell .site-header .desktop-search-control:not(.expanded):not(:hover):not(:active) {
+  color: rgb(255 255 255 / 75%);
+}
+
+.app-shell.has-hero .site-header:not(.scrolled) .brand:not(:hover):not(:active),
+.app-shell.has-hero .site-header:not(.scrolled) .nav-link:not(:hover):not(:active),
+.app-shell.has-hero .site-header:not(.scrolled) .header-actions .icon-button:not(.active):not(:hover):not(:active),
+.app-shell.has-hero .site-header:not(.scrolled) .desktop-search-control:not(.expanded):not(:hover):not(:active) {
+  color: rgb(0 0 0 / 75%);
+}
+
+.dark .app-shell.has-hero .site-header:not(.scrolled) .brand:not(:hover):not(:active),
+.dark .app-shell.has-hero .site-header:not(.scrolled) .nav-link:not(:hover):not(:active),
+.dark .app-shell.has-hero .site-header:not(.scrolled) .header-actions .icon-button:not(.active):not(:hover):not(:active),
+.dark .app-shell.has-hero .site-header:not(.scrolled) .desktop-search-control:not(.expanded):not(:hover):not(:active) {
+  color: rgb(255 255 255 / 75%);
+}
+
+.app-shell .site-header :is(.nav-link, .header-actions .icon-button, .desktop-search-control:not(.expanded)):hover,
+.app-shell .site-header .header-actions .icon-button.active {
+  background: transparent;
+  color: var(--primary);
+  transform: none;
+}
+
+.site-header :is(.brand, .nav-link):active {
+  transform: scale(0.95);
+}
+
+.site-header :is(.icon-button, .desktop-search-control:not(.expanded)):active {
+  transform: scale(0.9);
+}
+
+.site-header .desktop-search-control.expanded {
+  background: rgb(0 0 0 / 4%);
+  color: rgb(0 0 0 / 75%);
+  cursor: pointer;
+}
+
+.site-header .desktop-search-control.expanded:is(:hover, :focus-within) {
+  background: rgb(0 0 0 / 6%);
+}
+
+.dark .site-header .desktop-search-control.expanded {
+  background: rgb(255 255 255 / 5%);
+  color: rgb(255 255 255 / 75%);
+}
+
+.dark .site-header .desktop-search-control.expanded:is(:hover, :focus-within) {
+  background: rgb(255 255 255 / 10%);
+}
+
+/* Search.svelte expands to w-48 while its text field remains w-36. */
+.site-header .desktop-search-control.expanded input {
+  width: 9rem;
+  flex: none;
+  padding: 0 0 0 2.5rem;
+}
+
+.site-header .desktop-search-control,
+.site-header .desktop-search-control > .app-icon,
+.site-header .desktop-search-control input {
+  transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.app-shell .site-header .brand:hover,
+.app-shell.has-hero .site-header:not(.scrolled) .brand:hover,
+.app-shell .site-header .nav-link:hover,
+.app-shell.has-hero .site-header:not(.scrolled) .nav-link:hover,
+.app-shell .site-header .header-actions .icon-button:hover,
+.app-shell.has-hero .site-header:not(.scrolled) .header-actions .icon-button:hover,
+.app-shell .site-header .header-actions .icon-button.active,
+.app-shell.has-hero .site-header:not(.scrolled) .header-actions .icon-button.active {
+  color: var(--primary);
+  transform: none;
+}
+
+.app-shell .site-header .brand:active,
+.app-shell.has-hero .site-header:not(.scrolled) .brand:active,
+.app-shell .site-header .nav-link:active,
+.app-shell.has-hero .site-header:not(.scrolled) .nav-link:active {
+  transform: scale(0.95);
+}
+
+.app-shell .site-header .header-actions .icon-button:active,
+.app-shell.has-hero .site-header:not(.scrolled) .header-actions .icon-button:active {
+  transform: scale(0.9);
+}
+
+.site-header .nav-link.router-link-active {
+  background: transparent;
+  color: inherit;
+}
+
+@media (min-width: 768px) {
+  .site-header.scrolled .brand {
+    height: 3.25rem;
+  }
+
+  :root[data-wallpaper="overlay"] .app-shell.is-home .site-header:not(.scrolled) .brand,
+  :root[data-wallpaper="none"] .app-shell.is-home .site-header:not(.scrolled) .brand {
+    height: 3.25rem;
+  }
+}
+
+.site-header .nav-dropdown {
+  top: 100%;
+  padding-top: 0.5rem;
+  pointer-events: none;
+  transition:
+    opacity 200ms ease-out,
+    transform 200ms ease-out,
+    visibility 200ms ease-out;
+}
+
+.site-header .nav-group.open .nav-dropdown,
+.site-header .nav-group:hover .nav-dropdown,
+.site-header .nav-group:focus-within .nav-dropdown {
+  pointer-events: auto;
+}
+
+/* At the desktop breakpoint the base stylesheet switches the dropdown from a
+ * centered transform to a left-anchored one. Preserve that transform for
+ * click/keyboard-opened menus too, not only for hover/focus. */
+@media (min-width: 1280px) {
+  .site-header .nav-group.open .nav-dropdown {
+    transform: translateY(0);
+  }
+}
+
+.site-header .dropdown-surface {
+  overflow: visible;
+  border-color: rgb(0 0 0 / 5%);
+}
+
+.dark .site-header .dropdown-surface {
+  border-color: rgb(255 255 255 / 10%);
+}
+
+/* Mizuki drives every navbar-adjacent float panel from the same material
+ * tokens. Keeping them shared is important when wallpaper mode or theme is
+ * changed while a panel is already open. */
+:root .site-header :is(
+  .dropdown-surface,
+  .search-panel,
+  .mobile-menu-panel,
+  .mobile-toc-panel
+),
+:root .settings-panel {
+  border: 0;
+  background: var(--navbar-panel-bg);
+  box-shadow: var(--navbar-panel-shadow);
+  backdrop-filter: var(--navbar-panel-blur);
+  transition:
+    background 300ms ease,
+    backdrop-filter 300ms ease;
+}
+
+.site-header .nav-trigger .app-icon:last-child {
+  transition: transform 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.site-header .dropdown-link {
+  transition:
+    color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.site-header .dropdown-link:hover,
+.site-header .dropdown-link.router-link-active {
+  padding-left: 1rem;
+  color: var(--primary);
+}
+
+.site-header .dropdown-link.router-link-active:not(:hover) {
+  background: transparent;
+  color: rgb(0 0 0 / 75%);
+}
+
+.dark .site-header .dropdown-link.router-link-active:not(:hover) {
+  color: rgb(255 255 255 / 75%);
+}
+
+/* The source footer keeps a route-local trailing gutter inside post layouts. */
+@media (min-width: 1280px) {
+  .app-shell:has(.post-page-root) .site-grid {
+    padding-bottom: 1.5rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .app-shell:has(.post-page-root) .mobile-site-footer {
+    margin-top: 2.75rem;
+  }
+}
+
+:root[data-wallpaper="banner"] .app-shell.has-hero.is-home .site-header:not(.scrolled) .header-shell,
+:root[data-wallpaper="fullscreen"] .app-shell.has-hero.is-home .site-header:not(.scrolled) .header-shell {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+:root[data-wallpaper="banner"] .site-header.scrolled .header-shell,
+:root[data-wallpaper="fullscreen"] .site-header.scrolled .header-shell {
+  border: 0;
+  background: rgb(255 255 255 / 55%);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 10%);
+  backdrop-filter: blur(20px);
+}
+
+:root.dark[data-wallpaper="banner"] .site-header.scrolled .header-shell,
+:root.dark[data-wallpaper="fullscreen"] .site-header.scrolled .header-shell {
+  background: rgb(0 0 0 / 55%);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 20%);
+}
+
+:root[data-wallpaper="overlay"] .site-header .header-shell {
+  border: 0;
+  background: rgb(255 255 255 / 80%);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 8%);
+  backdrop-filter: blur(8px);
+}
+
+:root.dark[data-wallpaper="overlay"] .site-header .header-shell {
+  background: rgb(23 23 23 / 80%);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 18%);
+}
+
+:root[data-wallpaper="none"] .site-header .header-shell {
+  border: 0;
+  background: var(--card-bg);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 5%);
+  backdrop-filter: none;
+}
+
+:root.dark[data-wallpaper="none"] .site-header .header-shell {
+  box-shadow: 0 2px 8px rgb(0 0 0 / 15%);
+}
+
+@media (width < 1280px) {
+  .site-header .header-shell { border-radius: 0.5rem; }
+
+  :root[data-wallpaper="banner"] .app-shell.has-hero:not(.is-home) .site-header .header-shell,
+  :root[data-wallpaper="fullscreen"] .app-shell.has-hero:not(.is-home) .site-header .header-shell {
+    background: var(--card-bg);
+    box-shadow: 0 2px 8px rgb(0 0 0 / 5%);
+    backdrop-filter: none;
+  }
+
+  :root.dark[data-wallpaper="banner"] .app-shell.has-hero:not(.is-home) .site-header .header-shell,
+  :root.dark[data-wallpaper="fullscreen"] .app-shell.has-hero:not(.is-home) .site-header .header-shell {
+    box-shadow: 0 2px 8px rgb(0 0 0 / 15%);
+  }
+}
+
+/* Fullscreen wallpaper uses the viewport itself as its crop box. */
+.overlay-wallpaper {
+  inset: 0;
+  overflow: hidden;
+  transform: none;
+}
+
+.overlay-wallpaper::after {
+  display: none;
+}
+
+/* The logotype is plain black/white in Mizuki rather than muted body text. */
+.site-header .brand > span {
+  color: #000;
+}
+
+.dark .site-header .brand > span {
+  color: #fff;
+}
+
+.theme-switch-btn {
+  position: relative;
+}
+
+.theme-switch-icon {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  transform: rotate(0deg);
+  transition: opacity 300ms ease-in-out, transform 300ms ease-in-out;
+}
+
+.theme-switch-icon.is-hidden {
+  opacity: 0;
+  transform: rotate(180deg);
+}
+
+.theme-switch-icon > .app-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* Banner composition and motion ---------------------------------------- */
+.banner-picture {
+  transition: opacity 1200ms ease;
+}
+
+.banner-picture img {
+  pointer-events: none;
+  transform: scale(1.03);
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+
+@media (width < 1280px) {
+  .banner-picture,
+  .banner-picture img {
+    touch-action: pan-y;
+    -webkit-touch-callout: none;
+    user-select: none;
+  }
+}
+
+.banner-picture.active img {
+  animation: parity-banner-ken-burns 4200ms ease-out forwards;
+}
+
+.hero-banner.is-carousel-paused .banner-picture.active img {
+  animation-play-state: paused;
+}
+
+.banner-shade {
+  background: none;
+}
+
+.hero-banner .banner-copy {
+  top: 50%;
+  width: calc((100% - 4rem) * 0.75);
+  max-width: none;
+  text-shadow: none;
+}
+
+.hero-banner .banner-copy h1 {
+  margin-bottom: 1rem;
+  filter: drop-shadow(0 4px 4px rgb(0 0 0 / 15%));
+  text-shadow: 2px 2px 4px rgb(0 0 0 / 70%);
+  animation: parity-banner-copy-in 1s ease-out both;
+}
+
+.hero-banner .banner-copy p {
+  min-height: 2.8125rem;
+  text-shadow: 1px 1px 2px rgb(0 0 0 / 60%);
+  animation: parity-banner-copy-in 1s ease-out 300ms both;
+}
+
+.banner-waves use:nth-child(1) {
+  opacity: 0.25;
+  animation-delay: -2s;
+  animation-duration: 7s;
+  animation-direction: normal;
+}
+
+.banner-waves use:nth-child(2) {
+  opacity: 0.5;
+  animation-delay: -3s;
+  animation-duration: 10s;
+  animation-direction: normal;
+}
+
+.banner-waves use:nth-child(3) {
+  opacity: 0.75;
+  animation-delay: -4s;
+  animation-duration: 13s;
+  animation-direction: normal;
+}
+
+.banner-waves use:nth-child(4) {
+  opacity: 1;
+  animation-delay: -5s;
+  animation-duration: 20s;
+  animation-direction: normal;
+}
+
+@media (width < 480px) {
+  .hero-banner .banner-copy {
+    width: calc((100% - 2rem) * 0.95);
+  }
+}
+
+@media (480px <= width < 768px) {
+  .hero-banner .banner-copy {
+    width: calc((100% - 3rem) * 0.9);
+  }
+}
+
+@media (768px <= width < 1280px) {
+  .hero-banner .banner-copy {
+    width: calc((100% - 4rem) * 0.85);
+  }
+}
+
+@keyframes parity-banner-ken-burns {
+  from { transform: scale(1.03); }
+  to { transform: scale(1.13); }
+}
+
+@keyframes parity-banner-copy-in {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.banner-page-overlay .page-overlay-title.anim-in {
+  animation: parity-overlay-title-in 700ms cubic-bezier(0.22, 1, 0.36, 1) 100ms both;
+}
+
+.banner-page-overlay .page-overlay-meta.anim-in {
+  animation: parity-overlay-meta-in 600ms cubic-bezier(0.22, 1, 0.36, 1) 300ms both;
+}
+
+html.is-page-transitioning .banner-page-overlay {
+  opacity: 0 !important;
+  filter: none !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+@keyframes parity-overlay-title-in {
+  from { opacity: 0; filter: blur(6px); transform: translateY(20px) scale(0.95); }
+  to { opacity: 1; filter: blur(0); transform: translateY(0) scale(1); }
+}
+
+@keyframes parity-overlay-meta-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Card surfaces --------------------------------------------------------- */
+.surface-card,
+.widget,
+.post-card,
+.page-surface,
+.page-view.diary-page {
+  border-color: var(--line-divider);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
+}
+
+/* Mizuki's anime cards are flat at rest and only gain elevation on hover. */
+.anime-card {
+  box-shadow: none;
+}
+
+.post-card {
+  overflow: visible;
+}
+
+:root:not(.dark) .home-page .post-card,
+:root:not(.dark) .home-page .post-card:hover,
+.dark .home-page .post-card,
+.dark .home-page .post-card:hover {
+  border-color: var(--line-divider);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
+}
+
+@media (min-width: 768px) {
+  .post-card:not(.has-cover) .post-enter {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    width: 3.25rem;
+    height: auto;
+    border-radius: 0.75rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .post-list-cover > img {
+    height: auto;
+    object-fit: cover;
+  }
+}
+
+.widget:hover,
+.post-card:hover {
+  border-color: var(--line-divider);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
+  transform: none;
+}
+
+.overlay-stage :is(.surface-card, .widget, .post-card, .page-surface) {
+  isolation: isolate;
+  background: rgb(255 255 255 / var(--card-opacity));
+  box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
+  backdrop-filter: blur(8px);
+}
+
+.dark .overlay-stage :is(.surface-card, .widget, .post-card, .page-surface) {
+  background: rgb(23 23 23 / var(--card-opacity));
+}
+
+/* Category bar ---------------------------------------------------------- */
+.category-bar-inner > a,
+.category-scroll > a,
+:root:not(.dark) .category-bar-inner > a,
+:root:not(.dark) .category-scroll > a,
+.dark .category-bar-inner > a,
+.dark .category-scroll > a {
+  border: 1.5px solid var(--line-divider);
+  background: transparent;
+  box-shadow: none;
+  color: var(--btn-content);
+}
+
+.category-bar-inner > a:hover,
+.category-scroll > a:hover {
+  border-color: var(--primary);
+  background: transparent;
+  color: var(--primary);
+}
+
+.category-bar-inner > a.router-link-active:not(.active),
+.category-scroll > a.router-link-active:not(.active) {
+  border-color: var(--line-divider);
+  background: transparent;
+  color: var(--btn-content);
+}
+
+.category-bar-inner > a.active,
+.category-scroll > a.active,
+:root:not(.dark) .category-bar-inner > a.active,
+:root:not(.dark) .category-scroll > a.active,
+.dark .category-bar-inner > a.active,
+.dark .category-scroll > a.active {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+}
+
+.category-bar-inner > a.active:hover,
+.category-scroll > a.active:hover {
+  opacity: 0.9;
+}
+
+@media (max-width: 767px) {
+  .category-bar {
+    border-radius: var(--radius-large);
+  }
+}
+
+/* Footer links use Mizuki's expanding plain-button treatment. */
+.site-footer a {
+  position: relative;
+  z-index: 0;
+  margin: -0.25rem;
+  padding: 0.25rem;
+  border-radius: 0.375rem;
+  color: var(--primary);
+}
+
+.site-footer a::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: transparent;
+  content: "";
+  transform: scale(0.85);
+  transition: background-color 75ms ease-out, transform 75ms ease-out;
+}
+
+.site-footer a:hover::before {
+  background: var(--btn-plain-bg-hover);
+  transform: scale(1);
+}
+
+.site-footer a:active::before {
+  background: var(--btn-plain-bg-active);
+}
+
+/* GitHub Shiki token palette used by the original Expressive Code output. */
+:root:not(.dark) .expressive-code .hljs-attr { color: #1e7734; }
+:root:not(.dark) .expressive-code .hljs-string { color: #032f62; }
+:root:not(.dark) .expressive-code :is(.hljs-number, .hljs-literal) { color: #005cc5; }
+:root:not(.dark) .expressive-code .hljs-meta { color: #6f42c1; }
+:root:not(.dark) .expressive-code .hljs-link { color: #24292e; }
+
+.dark .expressive-code .hljs-attr { color: #85e89d; }
+.dark .expressive-code .hljs-string { color: #9ecbff; }
+.dark .expressive-code :is(.hljs-number, .hljs-literal) { color: #79b8ff; }
+.dark .expressive-code .hljs-meta { color: #b392f0; }
+.dark .expressive-code .hljs-link { color: #e1e4e8; }
+
+.expressive-code .frame[data-language="markdown"] :is(.hljs-link, .hljs-string) {
+  text-decoration: underline;
+}
+
+/* Source breakpoints are content-driven/custom rather than stock Tailwind. */
+@media (640px <= width < 1920px) {
+  .friends-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (width >= 1920px) {
+  .friends-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.site-grid[data-layout-mode="grid"] .anime-results {
+  container-type: inline-size;
+}
+
+.site-grid[data-layout-mode="grid"] .anime-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@container (min-width: 30rem) {
+  .site-grid[data-layout-mode="grid"] .anime-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 48rem) {
+  .site-grid[data-layout-mode="grid"] .anime-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 64rem) {
+  .site-grid[data-layout-mode="grid"] .anime-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* Local scrollbars; the document itself keeps the browser's native bar. */
+.katex-display-container {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-bg) transparent;
+}
+
+.katex-display-container::-webkit-scrollbar {
+  height: 6px;
+}
+
+.katex-display-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.katex-display-container::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background: var(--scrollbar-bg);
+}
+
+.katex-display-container::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-bg-hover);
+}
+
+.floating-toc-panel-content::-webkit-scrollbar,
+.mobile-toc-panel::-webkit-scrollbar {
+  width: 4px;
+}
+
+.floating-toc-panel-content::-webkit-scrollbar-track,
+.mobile-toc-panel::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.floating-toc-panel-content::-webkit-scrollbar-thumb,
+.mobile-toc-panel::-webkit-scrollbar-thumb {
+  border-radius: 2px;
+  background: var(--line-color);
+}
+
+.floating-toc-panel-content::-webkit-scrollbar-thumb:hover,
+.mobile-toc-panel::-webkit-scrollbar-thumb:hover {
+  background: var(--text-color-25, rgb(0 0 0 / 25%));
+}
+
+.right-sidebar .calendar-posts::-webkit-scrollbar,
+.right-sidebar .year-picker::-webkit-scrollbar {
+  width: 4px;
+}
+
+.right-sidebar .calendar-posts::-webkit-scrollbar-track,
+.right-sidebar .year-picker::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.right-sidebar .calendar-posts::-webkit-scrollbar-thumb,
+.right-sidebar .year-picker::-webkit-scrollbar-thumb {
+  border-radius: 2px;
+  background: rgb(156 163 175 / 50%);
+}
+
+.right-sidebar .calendar-posts::-webkit-scrollbar-thumb:hover,
+.right-sidebar .year-picker::-webkit-scrollbar-thumb:hover {
+  background: rgb(156 163 175 / 80%);
+}
+
+/* Sidebar social controls use Mizuki's regular-button palette at every width. */
+.left-sidebar .social-row > a {
+  border-radius: 0.5rem;
+  background: var(--btn-regular-bg);
+  color: oklch(0.55 0.12 var(--hue));
+}
+
+.dark .left-sidebar .social-row > a {
+  background: oklch(0.33 0.035 var(--hue));
+  color: rgb(255 255 255 / 75%);
+}
+
+.left-sidebar .social-row > a:hover {
+  background: var(--btn-regular-bg-hover);
+  color: inherit;
+  transform: none;
+}
+
+.left-sidebar .social-row > a:active {
+  transform: scale(0.9);
+}
+
+.right-sidebar .calendar-posts a.current {
+  border-color: color-mix(in srgb, var(--primary) 10%, transparent);
+  background: color-mix(in srgb, var(--primary) 10%, transparent);
+  color: var(--primary);
+}
+
+/* Display settings: keep the source panel's state hierarchy and stable heading
+ * geometry after all legacy compatibility rules in style.css. */
+.settings-panel {
+  transform-origin: top right;
+}
+
+.settings-panel .setting-heading > button.is-reset-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.settings-panel .setting-heading > button:not(.is-reset-hidden):hover {
+  background: var(--button-hover);
+}
+
+.settings-panel .layout-options > button {
+  border: 0;
+  background: var(--button-bg);
+  color: var(--primary-strong);
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+.settings-panel .layout-options > button:hover,
+.settings-panel .layout-options > button.active {
+  background: var(--button-hover);
+  opacity: 1;
+}
+
+.settings-panel .setting-toggles label {
+  cursor: pointer;
+}
+
+.settings-panel .setting-toggles label:hover,
+.settings-panel .setting-toggles label.active {
+  background: var(--button-hover);
+}
+
+.settings-panel .compact-sliders {
+  gap: 0.5rem;
+}
+
+.settings-panel .compact-sliders .setting-heading {
+  margin-bottom: 0;
+}
+
+.settings-panel .compact-sliders > label {
+  display: block;
+  padding: 0.5rem;
+  border-radius: 0.375rem;
+  background: var(--button-bg);
+}
+
+.settings-panel .compact-sliders > label > span {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0;
+  color: var(--primary-strong);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.settings-panel .compact-sliders > label b {
+  color: inherit;
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.settings-panel .compact-sliders input[type="range"] {
+  cursor: pointer;
+}
+
+.floating-toc-panel {
+  border-color: rgb(0 0 0 / 10%);
+}
+
+.dark .floating-toc-panel {
+  border-color: rgb(255 255 255 / 10%);
+}
+
+.settings-panel .hue-slider-track {
+  width: 100%;
+  height: 1.5rem;
+  padding-inline: 0.25rem;
+  border-radius: 0.25rem;
+  background: oklch(0.8 0.1 0);
+  user-select: none;
+}
+
+.dark .settings-panel .hue-slider-track {
+  background: oklch(0.7 0.1 0);
+}
+
+.settings-panel .hue-slider-track > .hue-slider {
+  width: 100%;
+  background-image: linear-gradient(
+    90deg,
+    oklch(0.8 0.1 0),
+    oklch(0.8 0.1 30),
+    oklch(0.8 0.1 60),
+    oklch(0.8 0.1 90),
+    oklch(0.8 0.1 120),
+    oklch(0.8 0.1 150),
+    oklch(0.8 0.1 180),
+    oklch(0.8 0.1 210),
+    oklch(0.8 0.1 240),
+    oklch(0.8 0.1 270),
+    oklch(0.8 0.1 300),
+    oklch(0.8 0.1 330),
+    oklch(0.8 0.1 360)
+  ) !important;
+}
+
+.dark .settings-panel .hue-slider-track > .hue-slider {
+  background-image: linear-gradient(
+    90deg,
+    oklch(0.7 0.1 0),
+    oklch(0.7 0.1 30),
+    oklch(0.7 0.1 60),
+    oklch(0.7 0.1 90),
+    oklch(0.7 0.1 120),
+    oklch(0.7 0.1 150),
+    oklch(0.7 0.1 180),
+    oklch(0.7 0.1 210),
+    oklch(0.7 0.1 240),
+    oklch(0.7 0.1 270),
+    oklch(0.7 0.1 300),
+    oklch(0.7 0.1 330),
+    oklch(0.7 0.1 360)
+  ) !important;
+}
+
+.settings-panel input[type="range"]::-moz-range-thumb {
+  width: 0;
+  height: 0;
+  border: 0;
+  background: transparent;
+}
+
+.settings-panel .hue-slider::-moz-range-thumb {
+  width: 0.5rem;
+  height: 1rem;
+  border: 0;
+  border-radius: 0.125rem;
+  background: rgb(255 255 255 / 70%);
+}
+
+.settings-panel .hue-slider::-webkit-slider-thumb:hover,
+.settings-panel .hue-slider::-moz-range-thumb:hover {
+  background: rgb(255 255 255 / 80%);
+}
+
+.settings-panel .hue-slider::-webkit-slider-thumb:active,
+.settings-panel .hue-slider::-moz-range-thumb:active {
+  background: rgb(255 255 255 / 60%);
+}
+
+@media (hover: none) and (pointer: coarse) {
+  :is(.mobile-menu-panel, .mobile-search-panel, .mobile-toc-panel, .settings-panel, .fab-music-panel) {
+    touch-action: manipulation;
+  }
+}
+
+.mermaid-zoom-controls button,
+.mermaid-fullscreen-btn,
+.mermaid-fullscreen-close {
+  background: var(--btn-regular-bg);
+  color: var(--btn-content);
+  cursor: default;
+}
+
+/* The source fullscreen rule adds left/bottom without clearing top/right. */
+.mermaid-fullscreen-overlay .mermaid-zoom-controls {
+  top: 8px;
+  right: 8px;
+  gap: 8px;
+}
+
+.album-photo {
+  position: static;
+  background: transparent;
+  cursor: pointer;
+}
+
+.fancybox__thumbs {
+  padding: 8px;
+  background: transparent;
+}
+
+.floating-controls {
+  z-index: 50;
+}
+
+.right-sidebar .sidebar-music-controls > button:first-child,
+.right-sidebar .sidebar-music-controls > button:last-child {
+  border-radius: 0;
+}
+
+/* Mobile float panels retain the source positioning and stacking model. */
+@media (width < 1280px) {
+  .site-header .header-shell {
+    position: relative;
+  }
+
+  .site-header .header-search {
+    position: static;
+  }
+
+  .site-header .mobile-menu-panel {
+    position: fixed;
+    z-index: 50;
+  }
+
+  .site-header .mobile-search-panel {
+    position: fixed;
+    z-index: 50;
+    top: 5rem;
+    right: 1rem;
+    left: 1rem;
+    width: auto;
+  }
+
+  @media (min-width: 768px) {
+    .site-header .mobile-search-panel {
+      position: absolute;
+      right: 1rem;
+      left: auto;
+      width: 30rem;
+    }
+  }
+
+  .settings-layer {
+    z-index: 50;
+  }
+
+  .app-shell:not(.is-home) .site-header :is(
+    .mobile-menu-panel,
+    .mobile-search-panel,
+    .mobile-toc-panel
+  ),
+  body:has(.app-shell:not(.is-home)) .settings-panel {
+    background: var(--card-bg);
+    backdrop-filter: none;
+  }
+
+  .site-header .mobile-search-input {
+    background: rgb(0 0 0 / 4%);
+    margin-bottom: 0;
+  }
+
+  .dark .site-header .mobile-search-input {
+    background: rgb(255 255 255 / 5%);
+  }
+
+  .site-header .mobile-search-panel > a:first-of-type {
+    margin-top: 0.5rem;
+  }
+
+  .site-header .mobile-search-input:hover,
+  .site-header .mobile-search-input:focus-within {
+    background: rgb(0 0 0 / 6%);
+  }
+
+  .dark .site-header .mobile-search-input:hover,
+  .dark .site-header .mobile-search-input:focus-within {
+    background: rgb(255 255 255 / 10%);
+  }
+
+  .site-header .mobile-submenu {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    max-height: 0;
+    overflow: hidden;
+    gap: 0;
+    padding-left: 0;
+    transition: max-height 300ms ease-in-out;
+  }
+
+  .site-header .mobile-submenu.open {
+    max-height: 96rem;
+  }
+
+  .site-header .mobile-submenu .mobile-menu-link.child {
+    min-height: 2.5rem;
+    gap: 0.5rem;
+    padding: 0.5rem 0.25rem 0.5rem 1.5rem;
+    border-radius: 0.5rem;
+  }
+}
+
+.site-header .mobile-toc-content > button {
+  min-height: 2.2rem;
+  padding-top: 8px;
+  padding-right: 12px;
+  padding-bottom: 8px;
+  cursor: pointer;
+}
+
+.site-header .mobile-toc-content {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  align-items: stretch;
+  box-sizing: border-box;
+  contain: layout;
+  overflow: visible;
+}
+
+.site-header .mobile-toc-content > button:hover {
+  transform: translateX(1px);
+}
+
+.site-header .mobile-post-item strong .app-icon {
+  display: inline;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-right: 0.5rem;
+  transform: translateY(-0.125rem);
+  vertical-align: middle;
+}
+
+/* The source panel manager uses a compact 100 ms scale/slide transition. */
+.site-header .panel-enter-active,
+.site-header .panel-leave-active {
+  transition: all 100ms ease-out;
+}
+
+.site-header .panel-enter-from,
+.site-header .panel-leave-to {
+  opacity: 0;
+  transform: scale(0.95) translateY(-10px);
+}
+
+/* Settings is teleported as a full-screen pointer layer; animate the visible
+ * panel rather than translating the entire viewport-sized layer. */
+.settings-layer.panel-enter-active,
+.settings-layer.panel-leave-active {
+  transition: opacity 100ms ease-out;
+}
+
+.settings-layer.panel-enter-from,
+.settings-layer.panel-leave-to {
+  opacity: 0;
+  transform: none;
+}
+
+.settings-layer.panel-enter-active .settings-panel,
+.settings-layer.panel-leave-active .settings-panel {
+  transition: all 100ms ease-out;
+}
+
+.settings-layer.panel-enter-from .settings-panel,
+.settings-layer.panel-leave-to .settings-panel {
+  opacity: 0;
+  transform: scale(0.95) translateY(-10px);
+}
+
+/* Theme switching mirrors the source's 500 ms root cross-fade. */
+::view-transition-old(root),
+::view-transition-new(root),
+::view-transition-group(root) {
+  animation-duration: 500ms;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 2;
+  animation-name: parity-theme-fade-out;
+}
+
+::view-transition-new(root) {
+  z-index: 1;
+  animation-name: parity-theme-fade-in;
+}
+
+.is-theme-transitioning:not(.use-view-transition) *,
+.is-theme-transitioning:not(.use-view-transition) *::before,
+.is-theme-transitioning:not(.use-view-transition) *::after,
+.is-theme-transitioning .expressive-code,
+.is-theme-transitioning .expressive-code * {
+  transition: none !important;
+  animation: none !important;
+}
+
+.is-theme-transitioning .expressive-code {
+  will-change: auto !important;
+}
+
+.is-theme-transitioning:not(.use-view-transition) :is(
+  .header-shell,
+  .dropdown-surface,
+  .mobile-menu-panel,
+  .mobile-toc-panel,
+  .mobile-search-panel,
+  .settings-panel,
+  .fab-music-panel
+) {
+  backdrop-filter: none !important;
+}
+
+@keyframes parity-theme-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes parity-theme-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html { scroll-behavior: auto !important; }
+  .sidebar-toc { scroll-behavior: smooth !important; }
+}
+
+@media (prefers-contrast: more) {
+  .reveal-card,
+  .post-card,
+  .post-content-animate {
+    border: 1px solid currentColor;
+  }
+}
+
+/* Protected album transient states. */
+.album-page .album-cover-banner__shade {
+  background: linear-gradient(
+    to top,
+    rgb(0 0 0 / 70%) 0%,
+    rgb(0 0 0 / 30%) 50%,
+    transparent 100%
+  );
+}
+
+.album-page .album-password-container > .post-unlock-form input {
+  background: rgb(0 0 0 / 5%);
+  color: rgb(0 0 0 / 80%);
+}
+
+.album-page .album-password-container > .post-unlock-form input:focus {
+  background: rgb(0 0 0 / 8%);
+}
+
+.dark .album-page .album-password-container > .post-unlock-form input {
+  background: rgb(255 255 255 / 10%);
+  color: rgb(255 255 255 / 80%);
+}
+
+.dark .album-page .album-password-container > .post-unlock-form input:focus {
+  background: rgb(255 255 255 / 15%);
+}
+
+.dark .album-page .album-password-container > .post-unlock-form button {
+  color: rgb(0 0 0 / 70%);
+}
+
+.album-password-container > .post-unlock-form :is(input, button):disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.album-page .album-password-container > .post-password-error {
+  color: #ef4444 !important;
+}
+
+.dark .album-page .album-password-container > .post-password-error {
+  color: #f87171 !important;
+}
+
+/* PasswordModal.svelte uses fixed red tokens for protected post feedback. */
+.post-page-root .post-password-error {
+  color: #ef4444 !important;
+}
+
+.dark .post-page-root .post-password-error {
+  color: #f87171 !important;
+}
+
+/* PasswordModal and sidebar volume transient feedback. */
+.post-page-root .post-unlock-form button {
+  transition: opacity 200ms ease, transform 100ms ease;
+}
+
+.post-page-root .post-unlock-form button:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+.post-page-root .post-unlock-form button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.post-page-root .post-unlock-form :is(input, button):disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.sidebar-volume-slider {
+  transition: height 150ms ease;
+}
+
+.sidebar-volume-slider:is(:hover, :focus-visible) {
+  height: 0.375rem;
+}
+
+.category-scroll-fade {
+  transition: opacity 300ms ease-in-out;
+}
+
+.category-scroll-fade[data-visible] {
+  opacity: 1;
+}
+
+/* Route-specific entrance/hover motion present in the source pages. */
+.album-card {
+  opacity: 0;
+  animation: parity-card-fade-up 500ms ease-out forwards;
+}
+
+.album-card:nth-child(1) { animation-delay: 30ms; }
+.album-card:nth-child(2) { animation-delay: 60ms; }
+.album-card:nth-child(3) { animation-delay: 90ms; }
+.album-card:nth-child(4) { animation-delay: 120ms; }
+.album-card:nth-child(5) { animation-delay: 150ms; }
+.album-card:nth-child(6) { animation-delay: 180ms; }
+.album-card:nth-child(7) { animation-delay: 210ms; }
+.album-card:nth-child(8) { animation-delay: 240ms; }
+.album-card:nth-child(9) { animation-delay: 270ms; }
+.album-card:nth-child(10) { animation-delay: 300ms; }
+.album-card:nth-child(11) { animation-delay: 330ms; }
+.album-card:nth-child(12) { animation-delay: 360ms; }
+
+.ai-tool-card,
+.diary-list .moment-card,
+.skill-card {
+  opacity: 0;
+  animation: parity-card-fade-up 500ms ease-out forwards;
+}
+
+.ai-tool-card:nth-child(1),
+.diary-list .moment-card:nth-child(1),
+.skill-card:nth-child(1) { animation-delay: 30ms; }
+.ai-tool-card:nth-child(2),
+.diary-list .moment-card:nth-child(2),
+.skill-card:nth-child(2) { animation-delay: 60ms; }
+.ai-tool-card:nth-child(3),
+.diary-list .moment-card:nth-child(3),
+.skill-card:nth-child(3) { animation-delay: 90ms; }
+.ai-tool-card:nth-child(4),
+.diary-list .moment-card:nth-child(4),
+.skill-card:nth-child(4) { animation-delay: 120ms; }
+.ai-tool-card:nth-child(5),
+.diary-list .moment-card:nth-child(5),
+.skill-card:nth-child(5) { animation-delay: 150ms; }
+.ai-tool-card:nth-child(6),
+.diary-list .moment-card:nth-child(6),
+.skill-card:nth-child(6) { animation-delay: 180ms; }
+.ai-tool-card:nth-child(7),
+.diary-list .moment-card:nth-child(7),
+.skill-card:nth-child(7) { animation-delay: 210ms; }
+.ai-tool-card:nth-child(8),
+.diary-list .moment-card:nth-child(8),
+.skill-card:nth-child(8) { animation-delay: 240ms; }
+.ai-tool-card:nth-child(9),
+.diary-list .moment-card:nth-child(9),
+.skill-card:nth-child(9) { animation-delay: 270ms; }
+.ai-tool-card:nth-child(10),
+.diary-list .moment-card:nth-child(10),
+.skill-card:nth-child(10) { animation-delay: 300ms; }
+.ai-tool-card:nth-child(11),
+.diary-list .moment-card:nth-child(11),
+.skill-card:nth-child(11) { animation-delay: 330ms; }
+.ai-tool-card:nth-child(12),
+.diary-list .moment-card:nth-child(12),
+.skill-card:nth-child(12) { animation-delay: 360ms; }
+
+.project-card,
+.friend-card {
+  opacity: 0;
+  animation: parity-card-fade-up 500ms ease-out forwards;
+}
+
+.project-card:nth-child(1), .friend-card:nth-child(1) { animation-delay: 50ms; }
+.project-card:nth-child(2), .friend-card:nth-child(2) { animation-delay: 100ms; }
+.project-card:nth-child(3), .friend-card:nth-child(3) { animation-delay: 150ms; }
+.project-card:nth-child(4), .friend-card:nth-child(4) { animation-delay: 200ms; }
+.project-card:nth-child(5), .friend-card:nth-child(5) { animation-delay: 250ms; }
+.project-card:nth-child(6), .friend-card:nth-child(6) { animation-delay: 300ms; }
+.project-card:nth-child(7) { animation-delay: 350ms; }
+.project-card:nth-child(8) { animation-delay: 400ms; }
+
+.device-card {
+  opacity: 0;
+  animation: parity-card-fade-up 600ms cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+  transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.device-card:nth-child(2) { animation-delay: 100ms; }
+.device-card:nth-child(3) { animation-delay: 200ms; }
+.device-card:nth-child(4) { animation-delay: 300ms; }
+.device-card:nth-child(5) { animation-delay: 400ms; }
+.device-card:nth-child(6) { animation-delay: 500ms; }
+
+.timeline-entry {
+  opacity: 0;
+  animation: parity-timeline-fade-up 500ms ease-out forwards;
+}
+
+.timeline-entry:nth-child(1) { animation-delay: 50ms; }
+.timeline-entry:nth-child(2) { animation-delay: 100ms; }
+.timeline-entry:nth-child(3) { animation-delay: 150ms; }
+.timeline-entry:nth-child(4) { animation-delay: 200ms; }
+.timeline-entry:nth-child(5) { animation-delay: 250ms; }
+.timeline-entry:nth-child(6) { animation-delay: 300ms; }
+.timeline-entry:nth-child(7) { animation-delay: 350ms; }
+.timeline-entry:nth-child(8) { animation-delay: 400ms; }
+.timeline-entry:nth-child(9) { animation-delay: 450ms; }
+
+:is(
+  .ai-tool-card,
+  .album-card,
+  .friend-card,
+  .project-card,
+  .skill-card,
+  .diary-list .moment-card
+):hover {
+  transform: none;
+  translate: 0 -0.25rem;
+}
+
+.devices-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 768px) {
+  .devices-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1024px) {
+  .devices-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.device-card:hover {
+  border-color: color-mix(in srgb, var(--primary) 50%, transparent);
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 5%), 0 2px 4px -2px rgb(0 0 0 / 5%);
+  transform: none;
+  scale: 1.02;
+  translate: 0 -0.125rem;
+}
+
+.dark .device-card:hover {
+  box-shadow: 0 4px 6px -1px rgb(255 255 255 / 5%), 0 2px 4px -2px rgb(255 255 255 / 5%);
+}
+
+@media (prefers-color-scheme: dark) {
+  .device-card:hover {
+    box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
+  }
+}
+
+.device-card::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 0.75rem;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 5%, transparent), transparent);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 400ms ease;
+}
+
+.device-card:hover::after {
+  opacity: 1;
+}
+
+.device-card h3 {
+  text-shadow: 0 1px 2px rgb(0 0 0 / 5%);
+}
+
+.device-card .device-image img {
+  transition-duration: 500ms;
+}
+
+.device-card:hover .device-image img {
+  transform: scale(1.1);
+}
+
+@keyframes node-pulse {
+  0%, 100% { box-shadow: 0 0 0 2px var(--line-divider); }
+  50% { box-shadow: 0 0 0 2px #22c55e, 0 0 8px rgb(34 197 94 / 30%); }
+}
+
+.not-found-card {
+  animation: parity-not-found-in 600ms ease-out;
+}
+
+.not-found-home-link {
+  transition: color 200ms ease, background-color 200ms ease, opacity 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+}
+
+.not-found-home-link:hover {
+  opacity: 0.95;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--primary) 30%, transparent);
+}
+
+@keyframes parity-card-fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes parity-timeline-fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes parity-not-found-in {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Screenshot-reference parity ------------------------------------------ */
+:root {
+  --license-block-bg: rgb(0 0 0 / 3%);
+}
+
+:root.dark {
+  --license-block-bg: var(--codeblock-bg);
+}
+
+/* Mizuki's shared FilterTabs atom uses the regular-button palette. */
+:is(
+  .projects-filters,
+  .skills-filters,
+  .timeline-filters,
+  .ai-tools-filters,
+  .gallery-filter-tabs
+) .filter-tab {
+  border-color: var(--line-divider);
+  background: var(--btn-regular-bg);
+  color: var(--btn-content);
+}
+
+:is(
+  .projects-filters,
+  .skills-filters,
+  .timeline-filters,
+  .ai-tools-filters,
+  .gallery-filter-tabs
+) .filter-tab > .app-icon {
+  width: 1rem;
+  height: 1rem;
+  opacity: 0.7;
+}
+
+:is(
+  .projects-filters,
+  .skills-filters,
+  .timeline-filters,
+  .ai-tools-filters,
+  .gallery-filter-tabs
+) .filter-tab:hover:not(.is-active) {
+  border-color: var(--primary);
+  background: var(--btn-regular-bg-hover);
+  color: var(--btn-content);
+  transform: none;
+}
+
+:is(
+  .projects-filters,
+  .skills-filters,
+  .timeline-filters,
+  .ai-tools-filters,
+  .gallery-filter-tabs
+) .filter-tab:is(:hover, .is-active) > .app-icon {
+  opacity: 1;
+}
+
+:is(
+  .projects-filters,
+  .skills-filters,
+  .timeline-filters,
+  .ai-tools-filters,
+  .gallery-filter-tabs
+) .filter-tab.is-active {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+  transform: none;
+}
+
+/* The stand-alone Friends, Devices and Anime filters use the same base
+   palette, while keeping their page-specific hover motion. */
+:is(
+  .friends-filters .filter-tag,
+  .device-category-tabs .filter-chip,
+  .anime-status-tabs .filter-chip
+) {
+  border-color: var(--line-divider);
+  background: var(--btn-regular-bg);
+  color: var(--btn-content);
+}
+
+.friends-filters .filter-tag:hover:not(.active),
+.anime-status-tabs .filter-chip:hover:not(.active) {
+  border-color: var(--primary);
+  background: var(--btn-regular-bg);
+  color: var(--btn-content);
+  transform: translateY(-1px);
+}
+
+.device-category-tabs .filter-chip:hover:not(.active) {
+  border-color: var(--primary);
+  background: var(--btn-regular-bg);
+  color: var(--btn-content);
+  box-shadow: 0 4px 8px rgb(0 0 0 / 10%);
+  transform: translateY(-2px);
+}
+
+:is(
+  .friends-filters .filter-tag.active,
+  .device-category-tabs .filter-chip.active,
+  .anime-status-tabs .filter-chip.active
+) {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+}
+
+.friends-filters .filter-tag.active:hover {
+  transform: translateY(-1px);
+}
+
+.device-category-tabs .filter-chip.active {
+  transform: translateY(-1px);
+}
+
+.device-category-tabs .filter-chip.active:hover {
+  transform: translateY(-2px);
+}
+
+.anime-status-tabs .filter-chip.active {
+  transform: none;
+}
+
+/* Primary-tinted metadata chips in the feature cards. */
+:is(
+  .project-card__heading .status-badge,
+  .skill-card__heading .level-badge,
+  .ai-tool-card__heading .frequency-badge,
+  .timeline-entry__badges .type-badge,
+  .project-card__technologies li:not(.project-card__technology-overflow),
+  .timeline-entry__tags li,
+  .friends-page .friend-card__tags span
+) {
+  background: color-mix(in oklab, var(--primary) 10%, transparent);
+  color: var(--primary);
+}
+
+.project-card__technologies .project-card__technology-overflow {
+  background: var(--btn-regular-bg);
+  color: color-mix(in oklab, #000 50%, transparent);
+}
+
+.dark .project-card__technologies .project-card__technology-overflow {
+  color: color-mix(in oklab, #fff 50%, transparent);
+}
+
+.ai-tool-card__tags li {
+  background: color-mix(in oklab, #000 5%, transparent);
+  color: color-mix(in oklab, #000 60%, transparent);
+}
+
+.dark .ai-tool-card__tags li {
+  background: color-mix(in oklab, #fff 5%, transparent);
+  color: color-mix(in oklab, #fff 60%, transparent);
+}
+
+.timeline-entry__badges .status-badge--current {
+  background: color-mix(in oklab, oklch(0.723 0.219 149.579) 10%, transparent);
+  color: oklch(0.627 0.194 149.214);
+}
+
+.dark .timeline-entry__badges .status-badge--current {
+  color: oklch(0.792 0.209 151.711);
+}
+
+.timeline-entry__meta {
+  border-color: color-mix(in oklab, #000 5%, transparent);
+  color: color-mix(in oklab, #000 50%, transparent);
+}
+
+.dark .timeline-entry__meta {
+  border-color: color-mix(in oklab, #fff 5%, transparent);
+  color: color-mix(in oklab, #fff 50%, transparent);
+}
+
+/* Project and Timeline actions are Mizuki regular buttons, not primary or
+   transparent action variants. */
+:is(.project-card__actions .action-link, .timeline-entry__links a) {
+  border: 0;
+  background: var(--btn-regular-bg);
+  color: var(--btn-content);
+  transform: none;
+}
+
+.dark :is(.project-card__actions .action-link, .timeline-entry__links a) {
+  color: color-mix(in oklab, #fff 75%, transparent);
+}
+
+:is(.project-card__actions .action-link, .timeline-entry__links a):hover {
+  background: var(--btn-regular-bg-hover);
+  color: var(--btn-content);
+  transform: none;
+}
+
+.dark :is(.project-card__actions .action-link, .timeline-entry__links a):hover {
+  color: color-mix(in oklab, #fff 75%, transparent);
+}
+
+:is(.project-card__actions .action-link, .timeline-entry__links a):active {
+  background: var(--btn-regular-bg-active);
+  transform: none;
+}
+
+/* Projects, Skills, AI Tools and Timeline share Mizuki's stable filtering
+   model: every card remains mounted and only its display state changes. */
+.feature-filter-empty {
+  padding: 4rem 0;
+  color: color-mix(in oklab, #000 40%, transparent);
+  text-align: center;
+}
+
+.feature-filter-empty > .app-icon {
+  width: 3.75rem;
+  height: 3.75rem;
+  margin: 0 auto 1rem;
+  color: color-mix(in oklab, #000 15%, transparent);
+}
+
+.feature-filter-empty > p {
+  margin: 0;
+  color: inherit;
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.75rem;
+}
+
+.dark .feature-filter-empty {
+  color: color-mix(in oklab, #fff 40%, transparent);
+}
+
+.dark .feature-filter-empty > .app-icon {
+  color: color-mix(in oklab, #fff 15%, transparent);
+}
+
+:is(.skill-meter, .frequency-meter) {
+  background: var(--btn-regular-bg);
+}
+
+/* Skills and AI Tools switch to two columns at Mizuki's sm breakpoint;
+   Projects deliberately waits until md. */
+@media (min-width: 640px) and (max-width: 767px) {
+  .skills-grid,
+  .ai-tools-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.friends-page .friend-card__copy {
+  background: var(--btn-regular-bg);
+  color: color-mix(in oklab, #000 70%, transparent);
+}
+
+.dark .friends-page .friend-card__copy {
+  background: var(--btn-regular-bg);
+  color: color-mix(in oklab, #fff 70%, transparent);
+}
+
+.friends-page .friend-card__copy:hover {
+  background: var(--btn-regular-bg-hover);
+}
+
+/* Native Mizuki GitHub repository card. */
+.markdown-content a.card-github {
+  background: var(--license-block-bg);
+  color: oklch(0.373 0.034 259.733);
+  font-weight: 500;
+}
+
+.dark .markdown-content a.card-github {
+  color: oklch(0.872 0.01 258.338);
+}
+
+.markdown-content a.card-github:hover {
+  background: var(--btn-regular-bg-hover);
+}
+
+.markdown-content a.card-github:active {
+  background: var(--btn-regular-bg-active);
+  scale: 0.98;
+}
+
+/* CategoryBar keeps its count as plain inline text.  The earlier generic
+   category control styles turned it into a second badge and widened every
+   archive tab. */
+.category-bar-inner small,
+.category-scroll small {
+  display: inline;
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  place-items: normal;
+}
+
+.category-scroll > a {
+  gap: 0;
+}
+
+/* ArchivePanel uses the plain-button interaction palette and stretches its
+   timeline marker on hover. */
+.archive-page .archive-post-row:hover {
+  background: var(--btn-plain-bg-hover);
+}
+
+.archive-page .archive-post-row:active {
+  background: var(--btn-plain-bg-active);
+}
+
+.archive-page .archive-post-dot::after {
+  border-radius: 0.25rem;
+  background: oklch(0.5 0.05 var(--hue));
+  box-shadow: 0 0 0 4px var(--card-bg);
+  transition: all 0.15s ease;
+}
+
+.archive-page .archive-post-row:hover .archive-post-dot::after {
+  height: 1.25rem;
+  background: var(--primary);
+  box-shadow: 0 0 0 4px var(--btn-plain-bg-hover);
+}
+
+.archive-page .archive-post-row:active .archive-post-dot::after {
+  box-shadow: 0 0 0 4px var(--btn-plain-bg-active);
+}
+
+:root:not(.dark) .archive-page .archive-year-value,
+:root:not(.dark) .archive-page .archive-post-title {
+  color: oklab(0 0 0 / 75%);
+}
+
+.dark .archive-page .archive-year-value,
+.dark .archive-page .archive-post-title {
+  color: oklab(1 0 0 / 75%);
+}
+
+:root:not(.dark) .archive-page .archive-year-heading > span:last-child,
+:root:not(.dark) .archive-page .archive-post-row > time {
+  color: oklab(0 0 0 / 50%);
+}
+
+.dark .archive-page .archive-year-heading > span:last-child,
+.dark .archive-page .archive-post-row > time {
+  color: oklab(1 0 0 / 50%);
+}
+
+:root:not(.dark) .archive-page .archive-post-tags {
+  color: oklab(0 0 0 / 30%);
+}
+
+.dark .archive-page .archive-post-tags {
+  color: oklab(1 0 0 / 30%);
+}
+
+.archive-page .archive-post-row:hover .archive-post-title {
+  color: var(--primary);
+}
+
+/* Mizuki's post cover interaction is an overlay + chevron; the bitmap itself
+   remains still in both list and grid layouts. */
+.post-list-cover:hover img,
+.post-grid:hover .post-cover img {
+  transform: none;
+}
+
+/* Hero banner: final source-parity guard ---------------------------------
+   Mizuki composes the title as a full-size flex overlay, crossfades only
+   the incoming carousel layer, and rounds its desktop 30vh extension down
+   to a 4px boundary.  Keep this block last so legacy approximation rules do
+   not reintroduce fixed offsets or minimum heights. */
+.hero-banner {
+  transition:
+    transform 500ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    opacity 300ms ease-out;
+  transform-origin: top center;
+}
+
+.banner-images {
+  z-index: 0;
+}
+
+.banner-picture.banner-frame-enter-active {
+  z-index: 2;
+  transition: opacity 1200ms ease-in-out;
+}
+
+.banner-picture.banner-frame-enter-from {
+  opacity: 0;
+}
+
+.banner-picture.banner-frame-enter-to {
+  opacity: 1;
+}
+
+.banner-picture.banner-frame-leave-active {
+  z-index: 1;
+  opacity: 1;
+  transition: none;
+}
+
+.banner-picture.banner-frame-leave-from,
+.banner-picture.banner-frame-leave-to {
+  opacity: 1;
+}
+
+.banner-shade {
+  background: none;
+  pointer-events: none;
+}
+
+.dark .banner-shade {
+  background: rgb(0 0 0 / 10%);
+}
+
+.banner-text-overlay {
+  position: absolute;
+  z-index: 20;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  color: #fff;
+  text-align: center;
+}
+
+.hero-banner .banner-text-overlay > .banner-copy {
+  position: static;
+  z-index: auto;
+  top: auto;
+  left: auto;
+  width: 75%;
+  max-width: none;
+  margin: 0;
+  color: #fff;
+  text-align: center;
+  text-shadow: none;
+  transform: none;
+}
+
+.hero-banner .banner-copy .banner-title {
+  margin: 0 0 1rem;
+  font-family: var(--font-sans);
+  font-size: 6rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: normal;
+  filter: drop-shadow(0 4px 4px rgb(0 0 0 / 15%));
+  text-shadow: 2px 2px 4px rgb(0 0 0 / 70%);
+  animation: parity-banner-copy-in 1s ease-out both;
+}
+
+.hero-banner .banner-copy .banner-subtitle {
+  min-height: 1.5em;
+  margin: 0;
+  color: rgb(255 255 255 / 90%);
+  font-family: var(--font-sans);
+  font-size: 1.875rem;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: normal;
+  filter: drop-shadow(0 3px 3px rgb(0 0 0 / 12%));
+  text-shadow: 1px 1px 2px rgb(0 0 0 / 60%);
+  animation: parity-banner-copy-in 1s ease-out 300ms both;
+}
+
+.hero-banner .banner-copy .banner-subtitle > span {
+  display: inline-block;
+  min-height: 1.2em;
+  vertical-align: baseline;
+}
+
+.hero-banner .banner-copy .banner-subtitle > span:empty::before {
+  content: "\00a0";
+  visibility: hidden;
+}
+
+.banner-page-overlay .page-overlay-title {
+  margin: 0;
+}
+
+.banner-page-overlay .page-overlay-meta .app-icon {
+  width: 1em;
+  height: 1em;
+  font-size: 1.05em;
+  vertical-align: middle;
+}
+
+.banner-page-overlay .page-overlay-meta > span + span {
+  margin-left: 4px;
+}
+
+.banner-waves {
+  z-index: 5;
+  bottom: -2px;
+  height: clamp(80px, 15vh, 150px);
+  overflow: visible;
+}
+
+.banner-waves use {
+  animation-timing-function: cubic-bezier(0.5, 0.5, 0.45, 0.5);
+  transform: translateZ(0);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+@media (max-width: 1279px) {
+  .banner-picture img {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+
+  .banner-picture,
+  .banner-picture img {
+    touch-action: pan-y;
+    -webkit-touch-callout: none;
+    user-select: none;
+  }
+
+  .banner-text-overlay {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  .hero-banner .banner-copy .banner-title {
+    text-shadow: 2px 2px 8px rgb(0 0 0 / 80%);
+  }
+
+  .hero-banner .banner-copy .banner-subtitle {
+    text-shadow: 1px 1px 4px rgb(0 0 0 / 70%);
+  }
+
+  .banner-waves svg {
+    min-height: 60px;
+  }
+}
+
+@media (max-width: 1279px) and (prefers-color-scheme: dark) {
+  .banner-text-overlay {
+    background: linear-gradient(
+      to top,
+      rgb(0 0 0 / 80%) 0%,
+      rgb(0 0 0 / 40%) 50%,
+      transparent 100%
+    );
+  }
+}
+
+@media (max-width: 479px) {
+  .hero-banner.is-home {
+    height: max(70vh, 450px);
+    min-height: 450px;
+    max-height: none;
+  }
+
+  .banner-text-overlay {
+    padding: 1rem;
+  }
+
+  .hero-banner .banner-text-overlay > .banner-copy {
+    width: 95%;
+  }
+
+  .hero-banner .banner-copy .banner-title {
+    margin-bottom: 0.5rem;
+    font-size: 3.2rem;
+    line-height: 1.1;
+  }
+
+  .hero-banner .banner-copy .banner-subtitle {
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+
+  .banner-waves {
+    height: 8vh;
+    min-height: 60px;
+    max-height: 80px;
+  }
+}
+
+@media (min-width: 480px) and (max-width: 767px) {
+  .hero-banner.is-home {
+    height: max(75vh, 500px);
+    min-height: 500px;
+    max-height: none;
+  }
+
+  .banner-text-overlay {
+    padding: 1.5rem;
+  }
+
+  .hero-banner .banner-text-overlay > .banner-copy {
+    width: 90%;
+  }
+
+  .hero-banner .banner-copy .banner-title {
+    margin-bottom: 0.75rem;
+    font-size: 3.8rem;
+    line-height: 1.1;
+  }
+
+  .hero-banner .banner-copy .banner-subtitle {
+    font-size: 1.125rem;
+    line-height: 1.4;
+  }
+
+  .banner-waves {
+    height: 10vh;
+    min-height: 70px;
+    max-height: 100px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1279px) {
+  .hero-banner.is-home {
+    height: max(70vh, 500px);
+    min-height: 500px;
+  }
+
+  .banner-text-overlay {
+    padding: 2rem;
+  }
+
+  .hero-banner .banner-text-overlay > .banner-copy {
+    width: 85%;
+  }
+
+  .hero-banner .banner-copy .banner-title {
+    margin-bottom: 1rem;
+    font-size: 4rem;
+    line-height: 1.1;
+  }
+
+  .hero-banner .banner-copy .banner-subtitle {
+    font-size: 1.5rem;
+    line-height: 1.4;
+  }
+
+  .banner-waves {
+    height: 12vh;
+    min-height: 80px;
+    max-height: 120px;
+  }
+}
+
+@media (max-width: 359px) {
+  .banner-waves {
+    height: 6vh;
+    min-height: 50px;
+    max-height: 70px;
+  }
+}
+
+@media (max-width: 1279px) and (orientation: landscape) {
+  .banner-text-overlay {
+    padding: 1rem 1.5rem;
+  }
+
+  .hero-banner .banner-copy .banner-title {
+    font-size: 2.2rem;
+    line-height: 1.3;
+  }
+
+  .hero-banner .banner-copy .banner-subtitle {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* Height rules intentionally follow width rules, matching banner.css. */
+@media (max-height: 500px) {
+  .banner-text-overlay {
+    padding: 1rem;
+  }
+
+  .hero-banner .banner-copy .banner-title {
+    margin-bottom: 0.5rem;
+    font-size: 2.8rem;
+    line-height: 1.1;
+  }
+
+  .hero-banner .banner-copy .banner-subtitle {
+    font-size: 0.9rem;
+    line-height: 1.2;
+  }
+
+  .banner-waves {
+    height: 5vh;
+    min-height: 40px;
+    max-height: 50px;
+  }
+}
+
+@media (min-height: 501px) and (max-height: 600px) {
+  .banner-text-overlay {
+    padding: 1.5rem;
+  }
+
+  .hero-banner .banner-copy .banner-title {
+    margin-bottom: 0.75rem;
+    font-size: 3.2rem;
+    line-height: 1.1;
+  }
+
+  .hero-banner .banner-copy .banner-subtitle {
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+
+  .banner-waves {
+    height: 6vh;
+    min-height: 50px;
+    max-height: 60px;
+  }
+}
+
+@media (min-height: 601px) and (max-height: 700px) {
+  .banner-text-overlay {
+    padding: 2rem;
+  }
+
+  .hero-banner .banner-copy .banner-title {
+    margin-bottom: 1rem;
+    font-size: 3.8rem;
+    line-height: 1.1;
+  }
+
+  .hero-banner .banner-copy .banner-subtitle {
+    font-size: 1.125rem;
+    line-height: 1.4;
+  }
+
+  .banner-waves {
+    height: 8vh;
+    min-height: 60px;
+    max-height: 80px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .banner-text-overlay {
+    padding: 1rem 2rem;
+  }
+
+  .hero-banner .banner-copy .banner-title {
+    margin-bottom: 0.5rem;
+    font-size: 2.8rem;
+    line-height: 1.1;
+  }
+
+  .hero-banner .banner-copy .banner-subtitle {
+    font-size: 1rem;
+    line-height: 1.2;
+  }
+
+  .banner-waves {
+    height: 4vh;
+    min-height: 30px;
+    max-height: 40px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .hero-banner,
+  .hero-banner.is-home,
+  .hero-banner.is-inner {
+    height: 65vh;
+    min-height: 0;
+  }
+
+  :root[data-wallpaper="banner"] .app-shell .hero-banner {
+    transform: translateY(calc(round(down, 30vh, 4px) - 30vh));
+  }
+
+  :root[data-wallpaper="banner"] .app-shell .hero-banner + .page-stage {
+    margin-top: calc(round(down, 30vh, 4px) - 30vh);
+  }
+
+  :root[data-wallpaper="banner"] .app-shell.is-home .site-grid {
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 1280px) and (min-height: 601px) and (max-height: 700px) {
+  :root[data-wallpaper="banner"] .app-shell .hero-banner {
+    height: max(75vh, 450px);
+  }
+
+  :root[data-wallpaper="banner"] .app-shell .hero-banner + .page-stage {
+    margin-top: calc(35vh + round(down, 30vh, 4px) - max(75vh, 450px));
+  }
+}
+
+@media (min-width: 1280px) and (min-height: 501px) and (max-height: 600px) {
+  :root[data-wallpaper="banner"] .app-shell .hero-banner {
+    height: max(80vh, 400px);
+  }
+
+  :root[data-wallpaper="banner"] .app-shell .hero-banner + .page-stage {
+    margin-top: calc(35vh + round(down, 30vh, 4px) - max(80vh, 400px));
+  }
+}
+
+@media (min-width: 1280px) and (max-height: 500px) {
+  :root[data-wallpaper="banner"] .app-shell .hero-banner {
+    height: max(90vh, 300px);
+  }
+
+  :root[data-wallpaper="banner"] .app-shell .hero-banner + .page-stage {
+    margin-top: calc(35vh + round(down, 30vh, 4px) - max(90vh, 300px));
+  }
+}
+
+/* Fullscreen has higher specificity than every width/height optimization. */
+:root[data-wallpaper="fullscreen"] .app-shell .hero-banner.is-fullscreen.is-home {
+  height: 100vh !important;
+  min-height: 100vh !important;
+  max-height: none !important;
+  transform: none !important;
+}
+
+/* Floating control group -------------------------------------------------
+ * Keep the same item-based stack used by Mizuki. Each control owns its
+ * collapse transition, while the shared count keeps the music panel anchored
+ * above the complete visible stack at every breakpoint.
+ */
+:root {
+  --fab-group-right: 1.5rem;
+  --fab-group-bottom: 4rem;
+  --fab-group-base-bottom: 4rem;
+  --fab-group-gap: 0.5rem;
+  --fab-button-size: 3rem;
+  --fab-visible-count: 1;
+}
+
+.app-shell .floating-controls {
+  position: fixed;
+  z-index: 50;
+  right: var(--fab-group-right);
+  bottom: var(--fab-group-bottom);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0;
+  pointer-events: none;
+  transition: bottom 280ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.floating-controls .floating-control-item {
+  display: flex;
+  max-height: var(--fab-button-size);
+  align-items: center;
+  justify-content: flex-end;
+  overflow: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+  transform-origin: bottom right;
+  transition:
+    max-height 280ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 200ms ease,
+    transform 280ms cubic-bezier(0.4, 0, 0.2, 1),
+    margin-top 280ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.floating-controls .floating-control-item.is-stacked {
+  margin-top: var(--fab-group-gap);
+}
+
+.floating-controls .floating-control-item.is-collapsed {
+  max-height: 0;
+  margin-top: 0 !important;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(0.25rem) scale(0.92);
+}
+
+.floating-controls .floating-control-item.is-collapsed .floating-button {
+  width: 0 !important;
+  min-width: 0;
+  height: 0 !important;
+  min-height: 0;
+  margin: 0 !important;
+  padding: 0;
+  border-width: 0;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.5);
+}
+
+.floating-controls .floating-button {
+  position: relative;
+  display: inline-flex;
+  width: var(--fab-button-size);
+  min-width: 0;
+  height: var(--fab-button-size);
+  min-height: 0;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+  overflow: hidden;
+  border: 1px solid rgb(148 163 184 / 45%);
+  border-radius: 1rem;
+  background: var(--card-bg);
+  box-shadow: none;
+  color: var(--primary);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  pointer-events: auto;
+  backdrop-filter: none;
+  transform: none;
+  transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* The music entry has a deliberately narrower transition in Mizuki so its
+   playing pulse and pressed state do not animate unrelated properties. */
+.floating-controls .music-fab {
+  transition:
+    transform 300ms cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 300ms ease,
+    background 300ms ease;
+}
+
+/* `wallpaper-transparent .btn-card` and `.card-base` in Mizuki apply to the
+   complete control group and the expanded player, not only the music FAB. */
+:root[data-wallpaper="overlay"] {
+  --floating-control-card-bg: rgb(255 255 255 / var(--card-transparent-opacity, 0.8));
+}
+
+:root.dark[data-wallpaper="overlay"] {
+  --floating-control-card-bg: rgb(23 23 23 / var(--card-transparent-opacity, 0.8));
+}
+
+:where(:root[data-wallpaper="overlay"]) .floating-controls .floating-button,
+:where(:root[data-wallpaper="overlay"]) .music-player.expanded.fab-music-panel {
+  isolation: isolate;
+  background: var(--floating-control-card-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.floating-controls .floating-button:hover {
+  background: var(--btn-card-bg-hover);
+  box-shadow: var(--shadow-button, none);
+  color: var(--primary);
+  transform: none;
+}
+
+.floating-controls .floating-button:active {
+  background: var(--btn-card-bg-active);
+  transform: scale(0.9);
+}
+
+.floating-controls .music-fab:active {
+  transform: scale(0.94);
+}
+
+.floating-controls .floating-button.active {
+  background: var(--btn-card-bg-active);
+}
+
+.floating-controls .floating-control-item:not([data-control-key="music"]) .app-icon {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.dark .floating-controls .floating-button {
+  border-color: rgb(255 255 255 / 15%);
+}
+
+.dark .floating-controls .floating-button:hover {
+  box-shadow: var(--shadow-button-dark, none);
+}
+
+.floating-controls.music-open
+  .floating-control-item:not([data-control-key="music"]):not(.is-collapsed)
+  .floating-button {
+  width: var(--fab-button-size) !important;
+  min-width: var(--fab-button-size) !important;
+  height: var(--fab-button-size) !important;
+  min-height: var(--fab-button-size) !important;
+  margin: 0 !important;
+  padding: 0.25rem !important;
+  overflow: hidden;
+  box-sizing: border-box;
+  border-width: 1px;
+  border-color: var(--line-color);
+  opacity: 1;
+  transform: scale(1);
+}
+
+.dark
+  .floating-controls.music-open
+  .floating-control-item:not([data-control-key="music"]):not(.is-collapsed)
+  .floating-button {
+  border-color: rgb(255 255 255 / 15%);
+}
+
+.floating-controls
+  .floating-control-item:not([data-control-key="music"])
+  .floating-button:focus-visible {
+  outline: none;
+}
+
+.floating-controls
+  .floating-control-item:not([data-control-key="music"])
+  .floating-button:focus-visible::before {
+  position: absolute;
+  inset: 0.25rem;
+  border-radius: inherit;
+  outline: -webkit-focus-ring-color auto 1px;
+  content: "";
+  pointer-events: none;
+}
+
+.floating-controls .floating-toc-wrapper {
+  position: relative;
+  z-index: 51;
+  pointer-events: auto;
+}
+
+.floating-toc-panel.panel-enter-active,
+.floating-toc-panel.panel-leave-active {
+  transition: all 200ms ease;
+}
+
+.floating-toc-panel.panel-enter-from,
+.floating-toc-panel.panel-leave-to {
+  opacity: 0;
+  transform: translateY(10px) scale(0.95);
+}
+
+.music-player.expanded.fab-music-panel {
+  z-index: 55;
+  right: var(--fab-group-right) !important;
+  bottom: calc(
+    var(--fab-group-bottom) +
+      (var(--fab-button-size) * var(--fab-visible-count)) +
+      (var(--fab-group-gap) * (var(--fab-visible-count) - 1)) +
+      0.75rem
+  ) !important;
+  transform-origin: bottom right;
+}
+
+.music-player-enter-active,
+.music-player-leave-active {
+  transition: opacity 280ms cubic-bezier(0.33, 1, 0.68, 1), transform 280ms cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.music-player-enter-from,
+.music-player-leave-to {
+  opacity: 0;
+  transform: translateY(1rem);
+}
+
+@media (width < 1024px) {
+  :root {
+    --fab-group-right: 1rem;
+    --fab-group-bottom: 6rem;
+    --fab-group-base-bottom: 6rem;
+  }
+}
+
+@media (width < 768px) {
+  :root {
+    --fab-group-right: 0.75rem;
+    --fab-group-bottom: 5rem;
+    --fab-group-base-bottom: 5rem;
+    --fab-button-size: 2.75rem;
+  }
+
+  .floating-controls .floating-button {
+    border-radius: 0.75rem;
+    font-size: 1.4rem;
+  }
+
+  .floating-controls .floating-control-item:not([data-control-key="music"]) .app-icon {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+}
+
+/* FloatingButton.astro uses inclusive max-width queries while the group and
+   MusicFabButton use exclusive range queries. Preserve those exact edges. */
+@media (max-width: 768px) {
+  .floating-controls .floating-control-item:not([data-control-key="music"]) .floating-button {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
+@media (width < 480px) {
+  :root {
+    --fab-group-right: 0.5rem;
+    --fab-group-bottom: 4.5rem;
+    --fab-group-base-bottom: 4.5rem;
+    --fab-button-size: 2.5rem;
+  }
+
+  .floating-controls .floating-button {
+    border-radius: 0.5rem;
+    font-size: 1.25rem;
+  }
+
+  .floating-controls .floating-control-item:not([data-control-key="music"]) .app-icon {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .floating-controls .floating-control-item:not([data-control-key="music"]) .floating-button {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}
+
+@media (width < 320px) {
+  :root {
+    --fab-group-right: 0.25rem;
+    --fab-group-bottom: 4rem;
+    --fab-group-base-bottom: 4rem;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  :root {
+    --fab-group-bottom: 4rem;
+    --fab-group-base-bottom: 4rem;
+  }
+}
+
+/* The source lets the selected wallpaper own every visible pixel. */
+.hero-banner {
+  background: transparent;
+}
+
+:root[data-wallpaper="fullscreen"] .app-shell .hero-banner + .page-stage {
+  margin-top: 0 !important;
+}
+
+/* Preserve the source's nested `flex flex-col` wrapper so adjacent title
+   margins do not collapse in landscape layouts. */
+.hero-banner .banner-text-overlay > .banner-copy {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 479px) {
+  .banner-text-overlay {
+    padding: 1rem !important;
+  }
+
+  .hero-banner .banner-copy .banner-title {
+    font-size: 3.2rem !important;
+  }
+
+  .hero-banner .banner-copy .banner-subtitle {
+    font-size: 1rem !important;
+  }
+}
+
+@media (min-width: 480px) and (max-width: 767px) {
+  .banner-text-overlay {
+    padding: 1.5rem !important;
+  }
+
+  .hero-banner .banner-copy .banner-title {
+    font-size: 3.8rem !important;
+  }
+
+  .hero-banner .banner-copy .banner-subtitle {
+    font-size: 1.125rem !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1279px) {
+  .banner-text-overlay {
+    padding: 2rem !important;
+  }
+
+  .hero-banner .banner-copy .banner-title {
+    font-size: 4rem !important;
+  }
+
+  .hero-banner .banner-copy .banner-subtitle {
+    font-size: 1.5rem !important;
+  }
+}
+
+@media (max-width: 1279px) and (orientation: landscape) {
+  .hero-banner .banner-copy .banner-title {
+    font-size: 2.2rem !important;
+  }
+
+  .hero-banner .banner-copy .banner-subtitle {
+    margin-top: 0.5rem;
+  }
+}
+
+@media (max-height: 500px) {
+  .hero-banner.is-home {
+    min-height: 350px !important;
+  }
+
+  .banner-text-overlay {
+    padding: 1rem !important;
+  }
+
+  .hero-banner .banner-copy .banner-title {
+    font-size: 2.8rem !important;
+  }
+
+  .hero-banner .banner-copy .banner-subtitle {
+    font-size: 0.9rem !important;
+  }
+}
+
+@media (min-height: 501px) and (max-height: 600px) {
+  .hero-banner.is-home {
+    min-height: 400px !important;
+  }
+
+  .banner-text-overlay {
+    padding: 1.5rem !important;
+  }
+
+  .hero-banner .banner-copy .banner-title {
+    font-size: 3.2rem !important;
+  }
+
+  .hero-banner .banner-copy .banner-subtitle {
+    font-size: 1rem !important;
+  }
+}
+
+@media (min-height: 601px) and (max-height: 700px) {
+  .hero-banner.is-home {
+    min-height: 450px !important;
+  }
+
+  .banner-text-overlay {
+    padding: 2rem !important;
+  }
+
+  .hero-banner .banner-copy .banner-title {
+    font-size: 3.8rem !important;
+  }
+
+  .hero-banner .banner-copy .banner-subtitle {
+    font-size: 1.125rem !important;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .hero-banner.is-home {
+    min-height: 300px !important;
+  }
+
+  .banner-text-overlay {
+    padding: 1rem 2rem !important;
+  }
+
+  .hero-banner .banner-copy .banner-title {
+    font-size: 2.8rem !important;
+  }
+
+  .hero-banner .banner-copy .banner-subtitle {
+    font-size: 1rem !important;
+  }
+}
+
+@media (min-width: 1280px) and (min-height: 701px) {
+  .banner-waves {
+    min-height: 80px;
+    max-height: 150px;
+  }
+}
+
+@media (min-width: 1280px) and (max-height: 500px) {
+  :root[data-wallpaper="banner"] .app-shell .hero-banner {
+    min-height: 300px !important;
+  }
+}
+
+@media (min-width: 1280px) and (min-height: 501px) and (max-height: 600px) {
+  :root[data-wallpaper="banner"] .app-shell .hero-banner {
+    min-height: 400px !important;
+  }
+}
+
+@media (min-width: 1280px) and (min-height: 601px) and (max-height: 700px) {
+  :root[data-wallpaper="banner"] .app-shell .hero-banner {
+    min-height: 450px !important;
+  }
+}
+
+:root[data-wallpaper="fullscreen"] .app-shell .hero-banner.is-fullscreen.is-home {
+  height: 100vh !important;
+  min-height: 100vh !important;
+  max-height: none !important;
+  transform: none !important;
+}

@@ -1,0 +1,482 @@
+/*
+ * Final typography cascade for Mizuki parity.
+ * This file is imported after style.css so legacy compatibility rules cannot
+ * override the values verified against the original Astro build.
+ */
+
+html {
+  -webkit-text-size-adjust: 100%;
+  tab-size: 4;
+}
+
+.hero-banner .banner-copy h1 {
+  letter-spacing: normal;
+}
+
+.hero-banner .banner-copy p {
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+@media (width < 480px) {
+  .hero-banner .banner-copy h1 {
+    margin-bottom: 0.5rem !important;
+    font-size: 3.2rem !important;
+    line-height: 1.1 !important;
+    letter-spacing: normal !important;
+  }
+
+  .hero-banner .banner-copy p {
+    font-size: 1rem !important;
+    line-height: 1.3 !important;
+  }
+}
+
+@media (480px <= width < 768px) {
+  .hero-banner .banner-copy h1 {
+    margin-bottom: 0.75rem !important;
+    font-size: 3.8rem !important;
+    line-height: 1.1 !important;
+    letter-spacing: normal !important;
+  }
+
+  .hero-banner .banner-copy p {
+    font-size: 1.125rem !important;
+    line-height: 1.4 !important;
+  }
+}
+
+@media (768px <= width < 1280px) {
+  .hero-banner .banner-copy h1 {
+    margin-bottom: 1rem !important;
+    font-size: 4rem !important;
+    line-height: 1.1 !important;
+    letter-spacing: normal !important;
+  }
+
+  .hero-banner .banner-copy p {
+    font-size: 1.5rem !important;
+    line-height: 1.4 !important;
+  }
+}
+
+@media (width >= 1280px) {
+  .hero-banner .banner-copy h1 {
+    font-size: 6rem;
+    line-height: 1;
+  }
+
+  .hero-banner .banner-copy p {
+    font-size: 1.875rem;
+    line-height: 1.2;
+  }
+}
+
+@media (width < 1280px) and (orientation: landscape) {
+  .hero-banner .banner-copy h1 {
+    font-size: 2.2rem !important;
+    line-height: 1.1 !important;
+  }
+
+  .hero-banner .banner-copy p {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-height: 500px) {
+  .hero-banner .banner-copy h1 {
+    margin-bottom: 0.5rem !important;
+    font-size: 2.8rem !important;
+    line-height: 1.1 !important;
+  }
+
+  .hero-banner .banner-copy p {
+    font-size: 0.9rem !important;
+    line-height: 1.2 !important;
+  }
+}
+
+@media (min-height: 501px) and (max-height: 600px) {
+  .hero-banner .banner-copy h1 {
+    margin-bottom: 0.75rem !important;
+    font-size: 3.2rem !important;
+    line-height: 1.1 !important;
+  }
+
+  .hero-banner .banner-copy p {
+    font-size: 1rem !important;
+    line-height: 1.3 !important;
+  }
+}
+
+@media (min-height: 601px) and (max-height: 700px) {
+  .hero-banner .banner-copy h1 {
+    margin-bottom: 1rem !important;
+    font-size: 3.8rem !important;
+    line-height: 1.1 !important;
+  }
+
+  .hero-banner .banner-copy p {
+    font-size: 1.125rem !important;
+    line-height: 1.4 !important;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .hero-banner .banner-copy h1 {
+    margin-bottom: 0.5rem !important;
+    font-size: 2.8rem !important;
+    line-height: 1.1 !important;
+  }
+
+  .hero-banner .banner-copy p {
+    font-size: 1rem !important;
+    line-height: 1.2 !important;
+  }
+}
+
+.page-overlay-meta {
+  display: block;
+}
+
+.site-footer {
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.25rem;
+}
+
+.site-footer a {
+  font-weight: 500;
+}
+
+.post-meta > span,
+.post-meta > span > a,
+.post-article-meta > span,
+.post-article-meta > a,
+.post-article-meta .post-meta-tags a {
+  font-weight: 500;
+}
+
+.post-reading-stats span {
+  font-weight: 400;
+}
+
+.post-last-modified strong {
+  font-weight: 400;
+}
+
+.post-navigation-link strong {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.post-share-card > button {
+  font-weight: 400;
+}
+
+.post-share-copy strong {
+  font-weight: 400;
+}
+
+.device-specs > span {
+  font-weight: 500;
+}
+
+.album-cover-banner__title {
+  font-weight: 700;
+}
+
+.category-bar-inner small,
+.category-scroll small {
+  line-height: 1rem;
+}
+
+.category-list b {
+  line-height: 1.25rem;
+}
+
+.dropdown-link {
+  color: rgb(0 0 0 / 75%);
+  font-weight: 500;
+}
+
+.dark .dropdown-link {
+  color: rgb(255 255 255 / 75%);
+}
+
+:root:not(.dark) .site-header .nav-link:not(:hover) {
+  color: rgb(0 0 0 / 75%);
+}
+
+.dark .site-header .nav-link:not(:hover) {
+  color: rgb(255 255 255 / 75%);
+}
+
+.desktop-search-control input,
+.mobile-search-input input {
+  color: rgb(0 0 0 / 50%);
+  line-height: 1.25rem;
+}
+
+.dark .desktop-search-control input,
+.dark .mobile-search-input input {
+  color: rgb(255 255 255 / 50%);
+}
+
+.desktop-search-control input::placeholder,
+.mobile-search-input input::placeholder,
+.post-unlock-form input::placeholder {
+  color: rgb(0 0 0 / 25%);
+  opacity: 1;
+}
+
+.dark .desktop-search-control input::placeholder,
+.dark .mobile-search-input input::placeholder,
+.dark .post-unlock-form input::placeholder {
+  color: rgb(255 255 255 / 25%);
+}
+
+.friends-search input {
+  color: rgb(0 0 0 / 90%);
+}
+
+.dark .friends-search input {
+  color: rgb(255 255 255 / 90%);
+}
+
+.friends-search input::placeholder {
+  color: rgb(0 0 0 / 45%);
+  opacity: 1;
+}
+
+.dark .friends-search input::placeholder {
+  color: rgb(255 255 255 / 45%);
+}
+
+.post-unlock-form input {
+  color: rgb(0 0 0 / 80%);
+}
+
+.dark .post-unlock-form input {
+  color: rgb(255 255 255 / 80%);
+}
+
+.setting-heading code {
+  display: grid;
+  place-items: center;
+  line-height: 1.25rem;
+}
+
+.compact-sliders label > span {
+  align-items: center;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+}
+
+.compact-sliders label > span > b {
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1rem;
+}
+
+.wallpaper-options span,
+.setting-toggles label > span {
+  line-height: 1.25rem;
+}
+
+.layout-options button {
+  font-weight: 500;
+  line-height: 1rem;
+}
+
+.fab-music-panel .player-track-info strong {
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.sidebar-toc-list {
+  display: flex;
+  width: calc(100% - 2rem);
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.sidebar-toc-list button {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: 2.2rem;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.55rem;
+  overflow: hidden;
+  padding-block: 0.48rem;
+  padding-right: 0.62rem;
+  border: 0;
+  border-radius: 0.875rem;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.sidebar-toc-list button:hover,
+.sidebar-toc-list button.active {
+  background: var(--btn-plain-bg-hover);
+  color: var(--primary);
+}
+
+.sidebar-toc-list button > span:last-child {
+  min-width: 0;
+  max-width: calc(100% - 2.4rem);
+  flex: 1;
+  overflow: hidden;
+  font-size: 0.86rem;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar-toc-list .toc-badge {
+  display: grid;
+  width: 1.35rem;
+  height: 1.35rem;
+  flex: none;
+  place-items: center;
+  border-radius: 0.5rem;
+  background: var(--btn-regular-bg);
+  color: var(--btn-content);
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.sidebar-toc-list button > i {
+  display: grid;
+  width: 1.35rem;
+  height: 1.35rem;
+  flex: none;
+  place-items: center;
+  background: transparent;
+}
+
+.sidebar-toc-list button > i::before {
+  width: 0.48rem;
+  height: 0.48rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--primary) 26%, var(--line));
+  content: "";
+}
+
+.sidebar-toc-list button > i.toc-dot-small::before {
+  width: 0.34rem;
+  height: 0.34rem;
+  background: color-mix(in oklab, var(--primary) 16%, var(--line));
+}
+
+.sidebar-toc-list button > i.toc-dot-small {
+  width: 1.35rem;
+  height: 1.35rem;
+  background: transparent;
+}
+
+.sidebar-toc-list button.active > i::before {
+  background: var(--primary);
+}
+
+.floating-toc-panel-content > button.toc-level-0.active {
+  font-weight: 500;
+}
+
+.floating-toc-panel .toc-badge {
+  line-height: 1rem;
+}
+
+.markdown-content code:not(pre code) {
+  font-family: var(
+    --ec-codeFontFml,
+    "JetBrains Mono Variable",
+    "JetBrains Mono",
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Monaco,
+    Consolas,
+    "Liberation Mono",
+    "Courier New",
+    monospace
+  );
+}
+
+.app-shell:has(.expressive-code) {
+  --ec-codeFontFml: var(--font-jetbrains-mono), SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+}
+
+.expressive-code.article-code {
+  font-family:
+    ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+    "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+.markdown-content .expressive-code pre > code,
+.expressive-code .frame[data-language]::after {
+  font-family: var(--ec-codeFontFml);
+}
+
+.expressive-code .frame[data-language]::after {
+  line-height: 1.65;
+}
+
+.expressive-code .ec-line .gutter .ln {
+  font-variant-numeric: normal;
+}
+
+.expressive-code .frame[data-language="markdown"] :is(.hljs-link, .hljs-string) {
+  text-decoration: underline;
+}
+
+.skill-card .skill-card__symbol,
+.ai-tool-card .ai-tool-card__icon,
+.timeline-entry .timeline-entry__icon {
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.75rem;
+}
+
+.right-sidebar .stats-widget .widget-title,
+.right-sidebar .categories-widget .widget-title,
+.right-sidebar .sidebar-music .widget-title,
+.right-sidebar .widget-title h3 {
+  min-height: 1.75rem;
+  line-height: 1.75rem;
+}
+
+@media (max-width: 767px) {
+  .left-sidebar .tags-widget .widget-title h3 {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+  }
+}
+
+@media print {
+  .expressive-code.collapsed .frame pre {
+    max-height: none !important;
+  }
+
+  .expressive-code .frame::before,
+  .expressive-code pre::after,
+  .expressive-code .code-copy,
+  .expressive-code .code-collapse,
+  .expressive-code .copy-btn,
+  .expressive-code .collapse-toggle-btn {
+    display: none !important;
+  }
+}

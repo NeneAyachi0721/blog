@@ -1,0 +1,215 @@
+{
+  "albums": [
+    {
+      "id": "AcgExample",
+      "title": "Some lovely pictures",
+      "description": "The world is vast, and you have to go explore it.",
+      "cover": "/images/albums/AcgExample/cover.webp",
+      "date": "2025-08-01",
+      "location": "Bilibili",
+      "tags": [
+        "Kawai",
+        "Cute",
+        "Moe"
+      ],
+      "photoCount": 22,
+      "encrypted": false,
+      "photos": [
+        {
+          "id": "AcgExample-photo-0",
+          "src": "/images/albums/AcgExample/1.webp",
+          "alt": "1",
+          "title": "1",
+          "tags": [],
+          "date": "2026-07-23"
+        },
+        {
+          "id": "AcgExample-photo-1",
+          "src": "/images/albums/AcgExample/1a7a9ff30d0b7cf03b9fdbd1dd4cf0ad90a344eb.webp",
+          "alt": "1a7a9ff30d0b7cf03b9fdbd1dd4cf0ad90a344eb",
+          "title": "1a7a9ff30d0b7cf03b9fdbd1dd4cf0ad90a344eb",
+          "tags": [],
+          "date": "2026-07-23"
+        },
+        {
+          "id": "AcgExample-photo-2",
+          "src": "/images/albums/AcgExample/2.webp",
+          "alt": "2",
+          "title": "2",
+          "tags": [],
+          "date": "2026-07-23"
+        },
+        {
+          "id": "AcgExample-photo-3",
+          "src": "/images/albums/AcgExample/3.webp",
+          "alt": "3",
+          "title": "3",
+          "tags": [],
+          "date": "2026-07-23"
+        },
+        {
+          "id": "AcgExample-photo-4",
+          "src": "/images/albums/AcgExample/4.webp",
+          "alt": "4",
+          "title": "4",
+          "tags": [],
+          "date": "2026-07-23"
+        },
+        {
+          "id": "AcgExample-photo-5",
+          "src": "/images/albums/AcgExample/464b547c424f36e7c6c38e0c2c151759a3bc68ec.webp",
+          "alt": "464b547c424f36e7c6c38e0c2c151759a3bc68ec",
+          "title": "464b547c424f36e7c6c38e0c2c151759a3bc68ec",
+          "tags": [],
+          "date": "2026-07-23"
+        },
+        {
+          "id": "AcgExample-photo-6",
+          "src": "/images/albums/AcgExample/4986499bffa3b14c572c22c1ce441fc2cd94d63f.webp",
+          "alt": "4986499bffa3b14c572c22c1ce441fc2cd94d63f",
+          "title": "4986499bffa3b14c572c22c1ce441fc2cd94d63f",
+          "tags": [],
+          "date": "2026-07-23"
+        },
+        {
+          "id": "AcgExample-photo-7",
+          "src": "/images/albums/AcgExample/5d662a33907ffe4edd7261ea4b374ff0a01e2dde.webp",
+          "alt": "5d662a33907ffe4edd7261ea4b374ff0a01e2dde",
+          "title": "5d662a33907ffe4edd7261ea4b374ff0a01e2dde",
+          "tags": [],
+          "date": "2026-07-23"
+        },
+        {
+          "id": "AcgExample-photo-8",
+          "src": "/images/albums/AcgExample/6765bb292ea65ebcff37845ee718cc0e290750052.webp",
+          "alt": "6765bb292ea65ebcff37845ee718cc0e290750052",
+          "title": "6765bb292ea65ebcff37845ee718cc0e290750052",
+          "tags": [],
+          "date": "2026-07-23"
+        },
+        {
+          "id": "AcgExample-photo-9",
+          "src": "/images/albums/AcgExample/711ce964e0a5c708aa174d8f6d7ee4e4bb60d356.webp",
+          "alt": "711ce964e0a5c708aa174d8f6d7ee4e4bb60d356",
+          "title": "711ce964e0a5c708aa174d8f6d7ee4e4bb60d356",
+          "tags": [],
+          "date": "2026-07-23"
+        },
+        {
+          "id": "AcgExample-photo-10",
+          "src": "/images/albums/AcgExample/91ae6186d2cf1af536b57c78ad7134ca1c8cbfe0.webp",
+          "alt": "91ae6186d2cf1af536b57c78ad7134ca1c8cbfe0",
+          "title": "91ae6186d2cf1af536b57c78ad7134ca1c8cbfe0",
+          "tags": [],
+          "date": "2026-07-23"
+        },
+        {
+          "id": "AcgExample-photo-11",
+          "src": "/images/albums/AcgExample/ca3c3f88c47fac7bdda5b8b29ca638dcee769704.webp",
+          "alt": "ca3c3f88c47fac7bdda5b8b29ca638dcee769704",
+          "title": "ca3c3f88c47fac7bdda5b8b29ca638dcee769704",
+          "tags": [],
+          "date": "2026-07-23"
+        },
+        {
+          "id": "AcgExample-photo-12",
+          "src": "/images/albums/AcgExample/d1.webp",
+          "alt": "d1",
+          "title": "d1",
+          "tags": [],
+          "date": "2026-07-23"
+        },
+        {
+          "id": "AcgExample-photo-13",
+          "src": "/images/albums/AcgExample/d2.webp",
+          "alt": "d2",
+          "title": "d2",
+          "tags": [],
+          "date": "2026-07-23"
+        },
+        {
+          "id": "AcgExample-photo-14",
+          "src": "/images/albums/AcgExample/d3.webp",
+          "alt": "d3",
+          "title": "d3",
+          "tags": [],
+          "date": "2026-07-23"
+        },
+        {
+          "id": "AcgExample-photo-15",
+          "src": "/images/albums/AcgExample/d4.webp",
+          "alt": "d4",
+          "title": "d4",
+          "tags": [],
+          "date": "2026-07-23"
+        },
+        {
+          "id": "AcgExample-photo-16",
+          "src": "/images/albums/AcgExample/d5.webp",
+          "alt": "d5",
+          "title": "d5",
+          "tags": [],
+          "date": "2026-07-23"
+        },
+        {
+          "id": "AcgExample-photo-17",
+          "src": "/images/albums/AcgExample/d6.webp",
+          "alt": "d6",
+          "title": "d6",
+          "tags": [],
+          "date": "2026-07-23"
+        },
+        {
+          "id": "AcgExample-photo-18",
+          "src": "/images/albums/AcgExample/d7.webp",
+          "alt": "d7",
+          "title": "d7",
+          "tags": [],
+          "date": "2026-07-23"
+        },
+        {
+          "id": "AcgExample-photo-19",
+          "src": "/images/albums/AcgExample/d8.webp",
+          "alt": "d8",
+          "title": "d8",
+          "tags": [],
+          "date": "2026-07-23"
+        },
+        {
+          "id": "AcgExample-photo-20",
+          "src": "/images/albums/AcgExample/db67d185b865ebeb42be0ee1948952586147971e.webp",
+          "alt": "db67d185b865ebeb42be0ee1948952586147971e",
+          "title": "db67d185b865ebeb42be0ee1948952586147971e",
+          "tags": [],
+          "date": "2026-07-23"
+        },
+        {
+          "id": "AcgExample-photo-21",
+          "src": "/images/albums/AcgExample/fd450b78411a7548183aa291bb4cbb99d0bc2bed.webp",
+          "alt": "fd450b78411a7548183aa291bb4cbb99d0bc2bed",
+          "title": "fd450b78411a7548183aa291bb4cbb99d0bc2bed",
+          "tags": [],
+          "date": "2026-07-23"
+        }
+      ]
+    },
+    {
+      "id": "EncryptedExample",
+      "title": "加密相册示例",
+      "description": "这是一个加密相册示例，需要密码才能查看照片",
+      "cover": "https://picsum.photos/800/600?random=10",
+      "date": "2025-05-22",
+      "location": "秘密花园",
+      "tags": [
+        "加密",
+        "示例",
+        "私密"
+      ],
+      "photoCount": 4,
+      "encrypted": true,
+      "passwordHint": "六位数字",
+      "photos": [],
+      "encryptedPhotos": "7aD1RnbYbKgriUJDVhqDVRsxjH1MbNEWBUGM/2kwhefmKeZJqSZ+ZGDZtEu5DnQMtna/U3aJUXR9eUXPpDWCbdU7tZJgJ0qM/Q+9JuKZ+b6mssoQo3ksqj91GSKsurCyXVGaNak+7EKh/ArOYf51c7s5fATy9x1U9rtGeVoTeJ8wgc9RyNR9fLgElXEyUQAIOF9bpXk+AvM1sUFkoUigVnzVj37SUWKZTCSnqFh0iNoAn+S5TNyNRxP3w7pDZu1xtS4p2T3TInpLtiWL367sKgsSqMUhefbLKxGOWDoCuhBfVTEydM4ThmKgmy9kMBS04mhKKca1dil0QAUEHFbOfjR2bGuQ1K/P9Dse6j8lMkRIWUo7/K/usXK0jPdQK1s/DU+aRYFlXVuOD5eev25tM4dcZmOOuorAEPsueXhYKUSNXRtcjySVQEgJXS+UCJhL/hW6kREY+bOxJSOmVPBgjRdEfD9iSPMnGUS/JlwOE4zdxpY2+mGFS2LPqKG1xL3hkeQORr4Nf77ke+OiAJ86DJviJa2IzVc5sHOEvAG9u9p/xJEDxRf6ctizhDqn0DV5bUeFgQV6PCpK1U3qM+SkNwZ+RMJa3Xi0ZXIS/SLQzutnVS9wUz/EVmi5TfgWh+l0tBdwqrt3G3rUY2uSesIgtlzlDm3dsZUtTmCxsdvlCXQnvi9s0Fcm+dfl/ZikfDAgXC6/RgSeZ35q2pbQvCfEbG43sizDRtm6P4m99KVtDJqK/RVjUA4AWs/XcGGuV945IguBHGqpcBclumpMb72fHyxJPkd98rFUmKzeaE57Zb77E2a04wURHu6OSYmBFgiAf7tSuIx0j5h3Ngv8qhPveLTh6W/0Jx6mZqVoQbrEDgWNryRaOBO+VIJ7ZPXcOtCljk67d1ZfR1Wu48pkVdvl2LjKnHjCPUpvF1H0x62Lu+YAVv0OshH7bzd+WQBxchcjHCnmkRrM40seflL8fdpzz6lFgERDSnolmLAghQgQiff5dM3OyCs9rLf4FQKZG6H3RyfZ"
+    }
+  ]
+}
